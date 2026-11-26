@@ -1,0 +1,39 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Use AI and Agents to Manage Your Content</title><style>
+:root{--bg:#fbfaf7;--fg:#1d1d1b;--mute:#5a5a54;--card:#fff;--line:#d9d6cc;--acc:#1f5f8b;--accfg:#fff;--warn:#fff1c9;--warnfg:#5c4300}
+@media(prefers-color-scheme:dark){:root{--bg:#161614;--fg:#eeeee8;--mute:#b0b0a6;--card:#201f1d;--line:#3a3935;--acc:#7cb8e4;--accfg:#10202c;--warn:#4a3a0c;--warnfg:#ffe9a8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1rem 4rem}
+h1{font-size:1.7rem;line-height:1.25;margin:.5rem 0}
+h2{font-size:1.25rem;margin:2.2rem 0 .2rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+h3{font-size:1.1rem;margin:1.4rem 0 .6rem}
+.intro{color:var(--mute);margin:.2rem 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:1rem;margin:.8rem 0}
+.card h4{margin:0 0 .3rem;font-size:1.05rem}
+.card p{margin:.35rem 0}
+.label{font-weight:600}
+code{background:rgba(127,127,127,.15);padding:.1rem .35rem;border-radius:4px;font:.92em ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
+.badge{display:inline-block;font-size:.78rem;font-weight:600;background:var(--warn);color:var(--warnfg);border-radius:999px;padding:.05rem .6rem;margin-left:.4rem;vertical-align:middle}
+.actions{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;margin-top:.7rem}
+.btn{font:inherit;font-weight:600;cursor:pointer;text-decoration:none;display:inline-block;background:var(--acc);color:var(--accfg);border:2px solid var(--acc);border-radius:8px;padding:.5rem 1rem;min-height:44px}
+.btn.alt{background:transparent;color:var(--acc)}
+a{color:var(--acc)}
+a:focus-visible,.btn:focus-visible{outline:3px solid var(--fg);outline-offset:2px}
+</style></head><body><main><h1>Use AI and Agents to Manage Your Content</h1><p class="intro">Pick your lecture, then download the file you need. Each card says what the file is, who it is for and what to type.</p>
+<h2>Module 2</h2>
+<h3>M2T2 - Module 2 Lecture 2</h3>
+<article class="card"><h4>Interview file (paid plan)<span class="badge">Draft</span></h4><p>A ready prompt: your AI asks you questions and builds your folder from your answers.</p><p><span class="label">Who it is for:</span> You have a paid plan and use an AI agent that works in a folder.</p><p><span class="label">How to use:</span> Put it in an empty folder, open your AI agent there and type: <code>read interview.md and interview me</code></p><div class="actions"><a class="btn" href="M2T2/paid/interview.md" download="interview.md">Download interview.md</a><a href="M2T2/interview-explainer.md">Read the explainer</a></div></article>
+<article class="card"><h4>Interview file (free plan)<span class="badge">Draft</span></h4><p>The short version of the prompt: one light round of questions, 2 to 4 per message, to save your limit.</p><p><span class="label">Who it is for:</span> You have a free plan and use an AI agent that works in a folder.</p><p><span class="label">How to use:</span> Put it in an empty folder, open your AI agent there and type: <code>read interview.md and interview me</code></p><div class="actions"><a class="btn" href="M2T2/free/interview.md" download="interview.md">Download interview.md</a><a href="M2T2/interview-explainer.md">Read the explainer</a></div></article>
+<article class="card"><h4>Interview file (ChatGPT chat)<span class="badge">Draft</span></h4><p>The chat version of the prompt. No folder needed: at checkpoints you get your files as a zip or as text blocks to save.</p><p><span class="label">Who it is for:</span> You only have a normal ChatGPT chat, no agent and no folder.</p><p><span class="label">How to use:</span> Press Copy and paste it into a new chat, or upload the file, then type: <code>interview me</code></p><div class="actions"><a class="btn" href="M2T2/chatgpt-chat/interview.md" download="interview.md">Download interview.md</a><button class="btn alt" type="button" data-copy="M2T2/chatgpt-chat/interview.md">Copy</button><a href="M2T2/interview-explainer.md">Read the explainer</a></div></article>
+<article class="card"><h4>The interview file, explained<span class="badge">Draft</span></h4><p>A plain-words guide to the interview file: what it builds, how it works and how to answer well.</p><p><span class="label">Who it is for:</span> Anyone using one of the three interview files.</p><p><span class="label">How to use:</span> Read it once before you start.</p><div class="actions"><a class="btn" href="M2T2/interview-explainer.md" download="interview-explainer.md">Download interview-explainer.md</a></div></article>
+</main><script>
+document.querySelectorAll('button[data-copy]').forEach(function(b){
+  b.addEventListener('click',function(){
+    var u=b.getAttribute('data-copy'),t=b.textContent;
+    fetch(u).then(function(r){if(!r.ok)throw 0;return r.text()})
+      .then(function(s){return navigator.clipboard.writeText(s)})
+      .then(function(){b.textContent='Copied';setTimeout(function(){b.textContent=t},2500)})
+      .catch(function(){window.open(u,'_blank')});
+  });
+});
+</script></body></html>
