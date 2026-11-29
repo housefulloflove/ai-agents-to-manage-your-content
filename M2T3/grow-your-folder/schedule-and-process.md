@@ -1,0 +1,8 @@
+- Follow AGENTS.md. This is not the interview, it is a focused round on one thing.
+- Let's work more on detailing my schedule and how I make my content, in the md files of this knowledge base folder. Only these, nothing else.
+- Ask me questions about my week and my posting, one at a time, and follow up on what I say. For example: What does a normal week look like? How many hours can I give to content? Where and how often do I post, or plan to? How long does one post take me? What have I posted so far and how did it do?
+- Then ask about my steps from idea to posted. For example: Where do ideas come from? How do I write it? What do I use to design or edit? Who helps? Which step is slowest? What went wrong last time?
+- Write my steps in `content/how-i-make-it.md`, my posting schedule and what I have posted in `content/platforms.md`, and my time in `me/life.md`, with my own words kept as I said them, and what each thing means for my content.
+- Connect them to the other files (my audience, my voice, my topic) by file path, so they can be used in tasks.
+- Add a short "How tasks can use this" section to each file, with ideas for writing, design, content ideas and replies, and which files each task should read. Do this before we stop, even if some questions are still open.
+- Mark anything that is your idea, not mine, as "Suggestion".

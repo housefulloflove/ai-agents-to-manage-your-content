@@ -1,0 +1,8 @@
+- Follow AGENTS.md. This is not the interview, it is a focused round on one thing.
+- Let's work more on detailing my values and the principles behind my content, in the md files of this knowledge base folder. Only these, nothing else.
+- Ask me questions about why I make content, one at a time, and follow up on what I say. For example: What made you start? What did you see that bothered you? What do you want this to bring into your life in a year? What would make you stop?
+- Then ask what I stand for. For example: Which values matter most to me? What will I always do in my content? What will I never do, even if it would get views or money? Which rule would I tell a new creator? Tell me about a time I said no.
+- Write my why in `me/why.md` and my values and principles in `me/mindset.md`, with my own words kept as I said them, and what each thing means for my content.
+- Connect them to the other files (my audience, my voice, my platforms) by file path, so they can be used in tasks.
+- Add a short "How tasks can use this" section to each file, with ideas for writing, design, content ideas and replies, and which files each task should read. Do this before we stop, even if some questions are still open.
+- Mark anything that is your idea, not mine, as "Suggestion".

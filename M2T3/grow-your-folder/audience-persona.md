@@ -1,0 +1,9 @@
+- Follow AGENTS.md. This is not the interview, it is a focused round on one thing.
+- Let's work more on detailing my audience persona in the md files of this knowledge base folder. Only my audience, nothing else.
+- Ask me questions about one real person I make this for, one question at a time, and follow up on what I say. For example: What is their name and age? Which city? What do they do all day? What do they earn? What do they want in the next two years? What worries them? What do they say to friends about their work? What would they never say?
+- Help me think through a day in their life, from morning to night.
+- Help me think about what they need from me, what they struggle with, and what they feel when it goes wrong.
+- Write it in `audience/persona-<name>.md`, with their own words and mine kept as I said them, and what each thing means for my content. Update `audience/who-they-are.md` to match.
+- Connect it to the other files (my topic, my voice, my platforms) by file path, so it can be used in tasks.
+- Add a short "How tasks can use this" section in the persona file, with ideas for writing, design, content ideas and replies to comments, and the files each task should read. Do this before we stop, even if some questions are still open.
+- Mark anything that is your idea, not mine, as "Suggestion".

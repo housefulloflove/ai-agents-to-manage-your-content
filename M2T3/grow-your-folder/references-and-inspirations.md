@@ -1,0 +1,8 @@
+- Follow AGENTS.md. This is not the interview, it is a focused round on one thing.
+- Let's work more on detailing the creators and posts I look up to, in the md files of this knowledge base folder. Only my references, nothing else.
+- Ask me questions about them, one at a time, and follow up on what I say. For example: Which creators, brands or accounts do I look up to? Which one post or video do I remember best? What exactly do I like about each (the look, the voice, the topics, how they teach, how they treat people)? What do I like most about it? What would I never copy?
+- Help me see the pattern: what do my favourites have in common, and where am I different?
+- Write them in `content/references.md`, one section per creator, with my own words kept as I said them, and what each thing means for my content. Add a link to it in `content/voice-and-brand.md`.
+- Connect it to the other files (my voice, my topic, my audience) by file path, so it can be used in tasks.
+- Add a short "How tasks can use this" section in the references file, with ideas for writing, design, content ideas and replies, and which files each task should read. Do this before we stop, even if some questions are still open.
+- Mark anything that is your idea, not mine, as "Suggestion".

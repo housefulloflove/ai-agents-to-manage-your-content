@@ -1,0 +1,8 @@
+- Follow AGENTS.md. This is not the interview, it is a focused round on one thing.
+- Let's work more on detailing my branding and how I make my videos, in the md files of this knowledge base folder. Only these two, nothing else.
+- Ask me questions about how I look and sound on screen, one at a time, and follow up on what I say. For example: How would a friend describe how I come across? What do I wear and where do I sit or stand? Which colours and fonts do I use? What do my thumbnails and covers look like? Which logo or name style do I use? What would never look like me?
+- Then ask about how I make my videos. For example: Which formats do I make (talking head, voiceover, screen recording, short, long)? How long is a video? What do I use to shoot (phone, camera, mic, light)? How do I edit, and what do I add (captions, music, cuts)? What goes wrong most often?
+- Write my look and sound in `content/voice-and-brand.md` and my video steps in the video section of `content/how-i-make-it.md`, with my own words kept as I said them, and what each thing means for my content.
+- Connect them to the other files (my audience, my topic, my platforms) by file path, so they can be used in tasks.
+- Add a short "How tasks can use this" section to each file, with ideas for writing, design, content ideas and replies, and which files each task should read. Do this before we stop, even if some questions are still open.
+- Mark anything that is your idea, not mine, as "Suggestion".
