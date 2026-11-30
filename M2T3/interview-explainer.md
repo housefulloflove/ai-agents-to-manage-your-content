@@ -50,7 +50,7 @@ The transcripts are the record. The other files are written from them, and if th
 
 ## If your plan runs out
 
-Nothing is lost: it is all in your folder. Wait for the reset, open a new chat in the same folder, and type the same line. (Chat version: upload `interview.md` and your zip to a new chat, and type the same line.)
+Nothing is lost: it is all in your folder. Wait for the reset, open a new chat in the same folder, and type the same line.
 
 Effort level: most tools let you pick how hard the AI thinks before it replies (for example Low, Medium, High). Higher effort uses more of your plan for each reply. For the interview, a low or light setting is enough: it only asks questions and writes down your answers.
 
@@ -60,7 +60,6 @@ The paid and free ones use the same `AGENTS.md` (the second download). The chat 
 
 - **Paid plan, agent in a folder:** the full `interview.md`.
 - **Free plan, agent in a folder:** the short one: five messages of a few numbered questions each, to save your limit.
-- **A plain ChatGPT chat, no folder:** the chat one. Upload only `interview.md`. You get your folder as a zip; if the chat cannot make files, you get a short "About me" text to paste into new chats.
 
 ## Change it
 
