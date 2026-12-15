@@ -2,6 +2,7 @@
 
 Source: tools/prompts.json, a list of {module, lecture, name, title, text, note, source}.
 `text` is copied word for word from the course PDF's data block (`source` is its key there).
+`note` may link a download it names: [interview.md](../../../) (the address is relative to the page).
 When a prompt changes in the PDF, update its text here and run:  python tools/make_prompt_pages.py
 """
 import html
@@ -12,6 +13,7 @@ from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
 CODE = re.compile(r"M\dT\d")  # lecture codes never go on a public page or address
+LINK = re.compile(r"\[([^\]]+)\]\(([^)\s]+)\)")  # a [text](address) in a note becomes a link, e.g. to the download it names
 
 PAGE = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{title}: copy the prompt</title><link rel="stylesheet" href="../../../site.css">
@@ -52,10 +54,11 @@ def build(prompts):
         if not re.fullmatch(r"[a-z0-9-]+", p["name"]):
             sys.exit(f"{p['name']}: names are lowercase words joined by '-'")
         e = html.escape
+        note = LINK.sub(r'<a href="\2">\1</a>', e(p.get("note", "")))
         page = PAGE.format(
             title=e(p["title"]),
             eyebrow=f"Module {p['module']}, Lecture {p['lecture']}" if p.get("lecture") else f"Module {p['module']}",
-            note=f"<p>{e(p['note'])}</p>\n" if p.get("note") else "",
+            note=f"<p>{note}</p>\n" if note else "",
             text=e(p["text"]),
         )
         path = SITE / f"module-{p['module']}" / "prompts" / p["name"] / "index.html"
