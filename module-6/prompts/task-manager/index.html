@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Set up your task manager: copy the prompt</title><link rel="stylesheet" href="../../../site.css">
+<style>
+button.btn{width:calc(100% - 4px);cursor:pointer}
+.prompt{background:#2a2a2a;color:#fff;border-radius:14px;padding:1rem 1.1rem;margin:1rem 0 0;font:.95rem/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body>
+<header class="site-head"><div class="wrap"><a href="../../../">Use AI and Agents to Manage Your Content</a></div></header>
+<main class="wrap">
+<p class="eyebrow">Module 6, Lecture 1</p>
+<h1>Set up your task manager</h1>
+<p>Open your AI app in your content folder and paste it into a new chat.</p>
+<p>If your needs differ, change the four numbered requirements first.</p>
+<button type="button" class="btn big" id="copy">Copy prompt</button>
+<p class="quiet">Or select all the text in the box and copy it.</p>
+<pre class="prompt" id="prompt">I am making a new task management system for all of our content tasks. Here are the things that each task must have that I want to track. Help me build a task management system for the same.
+
+Every task must have a title and a description. Every description must contain a context of everything I need to get the task done. It must have a timeline which includes the date that I have planned to do it. It must have a priority based on how urgent and important it is. And either it must be linked to a content piece, or it must be linked to a project that I am doing in general, like managing emails or a campaign that I am working on.
+
+These are the requirements.
+Number one: I should be able to add and get to my tasks easily.
+Number two: I should be able to see what tasks are pending, what tasks are coming up next and what tasks are blocked because of any reason.
+Number three: If a task is missed, then it should keep coming back to me until I either reschedule it, delete it or archive it.
+Number four: Every task must keep a dated log of its progress with all the updates that happen related to that task right in that file.
+
+Help me make a system in which we will put these tasks in markdown files, and then we will track and manage all of these tasks as a part of managing our entire content creation process.
+
+Now onwards, whenever I give you feedback or propose changes to the system, make files where you will add those feedback, and these files will become the place that is your single source of truth for running the whole system.
+
+For us to get started, I want you to make three sample tasks that you file into this folder, and set up all the required other files and SOPs on how we manage tasks, based on sensible defaults. Ask me any questions if required.</pre>
+<a class="back" href="../../../">← All course files</a>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var b = this, p = document.getElementById('prompt');
+  function show(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy prompt'; }, 2500); }
+  function pick() { getSelection().selectAllChildren(p); show('Selected: press Ctrl+C (Cmd+C on a Mac)'); } // no clipboard access
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.textContent).then(function () { show('Copied'); }, pick);
+  else pick();
+});
+</script>
+</main>
+<footer class="site-foot"><div class="wrap">From the course <em>Use AI and Agents to Manage Your Content</em> on WebVeda · by Naman Hajela</div></footer>
+</body></html>

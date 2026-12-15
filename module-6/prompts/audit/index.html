@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Run your first audit: copy the prompt</title><link rel="stylesheet" href="../../../site.css">
+<style>
+button.btn{width:calc(100% - 4px);cursor:pointer}
+.prompt{background:#2a2a2a;color:#fff;border-radius:14px;padding:1rem 1.1rem;margin:1rem 0 0;font:.95rem/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body>
+<header class="site-head"><div class="wrap"><a href="../../../">Use AI and Agents to Manage Your Content</a></div></header>
+<main class="wrap">
+<p class="eyebrow">Module 6, Lecture 4</p>
+<h1>Run your first audit</h1>
+<p>Open your AI app in your content folder and paste it into a new chat.</p>
+<p>Use the strongest model you have, and give it time: this needs careful thinking.</p>
+<button type="button" class="btn big" id="copy">Copy prompt</button>
+<p class="quiet">Or select all the text in the box and copy it.</p>
+<pre class="prompt" id="prompt">Run an audit of how we have worked together since the last audit. If there was no audit yet, look at the last month.
+
+Read our old chats, the transcripts, the session notes, my feedback files, the task files, and the changelog or the Git history. Look at every task we did: how much work it took, and how many rounds of feedback I had to give.
+
+Look for patterns, not one rule for every comment. Where do I give the same feedback again and again? Which things did you already have in the folder, but still missed? Where did we get stuck, redo work or miss a date? Is anything in the folder messy, spread over many files, or hard to find? Look at our content too: what we made, and what happened with it.
+
+Keep your notes in a file in an audits folder, named with today&#x27;s date. Don&#x27;t change anything else yet.
+
+Then bring me:
+1. What you found.
+2. What we could change: new rules, new or merged files, changes to how we work. For each one, why, and what we expect.
+3. All ideas in one list, easiest and most useful first.
+
+Discuss them with me. After I pick, make the changes, add each one to the decision log, and update index.md.</pre>
+<a class="back" href="../../../">← All course files</a>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var b = this, p = document.getElementById('prompt');
+  function show(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy prompt'; }, 2500); }
+  function pick() { getSelection().selectAllChildren(p); show('Selected: press Ctrl+C (Cmd+C on a Mac)'); } // no clipboard access
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.textContent).then(function () { show('Copied'); }, pick);
+  else pick();
+});
+</script>
+</main>
+<footer class="site-foot"><div class="wrap">From the course <em>Use AI and Agents to Manage Your Content</em> on WebVeda · by Naman Hajela</div></footer>
+</body></html>

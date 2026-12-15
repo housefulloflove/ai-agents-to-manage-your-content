@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Set up Git: copy the prompt</title><link rel="stylesheet" href="../../../site.css">
+<style>
+button.btn{width:calc(100% - 4px);cursor:pointer}
+.prompt{background:#2a2a2a;color:#fff;border-radius:14px;padding:1rem 1.1rem;margin:1rem 0 0;font:.95rem/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body>
+<header class="site-head"><div class="wrap"><a href="../../../">Use AI and Agents to Manage Your Content</a></div></header>
+<main class="wrap">
+<p class="eyebrow">Module 5, Lecture 3</p>
+<h1>Set up Git</h1>
+<p>Open your AI app in your content folder and paste it into a new chat.</p>
+<p>No Drive backup script yet? Leave out the last line.</p>
+<button type="button" class="btn big" id="copy">Copy prompt</button>
+<p class="quiet">Or select all the text in the box and copy it.</p>
+<pre class="prompt" id="prompt">Set up Git on this folder. Then write rules for how commit notes should be written: simple, plain language, so anyone can read what changed.
+
+Keep the changelog going as before: the changelog says why we changed things, Git keeps what changed.
+
+Update the Google Drive backup script so it skips the .git folder.</pre>
+<a class="back" href="../../../">← All course files</a>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var b = this, p = document.getElementById('prompt');
+  function show(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy prompt'; }, 2500); }
+  function pick() { getSelection().selectAllChildren(p); show('Selected: press Ctrl+C (Cmd+C on a Mac)'); } // no clipboard access
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.textContent).then(function () { show('Copied'); }, pick);
+  else pick();
+});
+</script>
+</main>
+<footer class="site-foot"><div class="wrap">From the course <em>Use AI and Agents to Manage Your Content</em> on WebVeda · by Naman Hajela</div></footer>
+</body></html>

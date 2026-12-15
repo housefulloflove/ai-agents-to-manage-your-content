@@ -1,0 +1,83 @@
+[
+ {
+  "module": 2,
+  "lecture": 3,
+  "name": "start-interview",
+  "title": "Start the interview",
+  "text": "Read interview.md from the folder and start the interview",
+  "note": "First put interview.md and AGENTS.md in a new, empty folder. That folder becomes your content folder. Next time, type the same line: it carries on where you stopped.",
+  "source": "start"
+ },
+ {
+  "module": 4,
+  "lecture": 2,
+  "name": "graphics-setup",
+  "title": "Set up how your AI makes graphics",
+  "text": "This is how we'll make graphics. Write it down in a file in my folder, so every time we make graphics, you remember it:\n\nbuild each graphic as an HTML page in my brand, then save it as a PNG using the browser on my computer, without installing anything.\n\nUse only facts from my notes. Check the PNG yourself before showing me, and make sure it follows my brand guidelines. Link this file from index.md.",
+  "note": "Do this once. After that, ask for any graphic in plain words.",
+  "source": "setup"
+ },
+ {
+  "module": 5,
+  "lecture": 2,
+  "name": "backup",
+  "title": "Set up the backup",
+  "text": "Here onwards, we will maintain a change log and versioning of the entire folder.\n\nWith a log of every time we back this up to the google drive folder here: [your Drive folder's address] (where we copy, replace and update all the files in the folder there).\n\nRight before we do that, we'll make a change log entry to write down everything that changed between the previous backup and this one. You can make a script for yourself that does this copy-replace at the destination.\n\nWhenever we start and close sessions we will remember to keep the changelog updated with whatever is happening. In there, keep a track of what is backed up and what isn't yet backed up.\n\nFor every change log, we will date our changes, and the version of the folder is based on the date.\n\nAs we work ahead, you can also suggest important points at which you would want to back up the folder.",
+  "note": "Before you send it, replace [your Drive folder's address] with the address of your Google Drive folder.",
+  "source": "backup"
+ },
+ {
+  "module": 5,
+  "lecture": 3,
+  "name": "git-setup",
+  "title": "Set up Git",
+  "text": "Set up Git on this folder. Then write rules for how commit notes should be written: simple, plain language, so anyone can read what changed.\n\nKeep the changelog going as before: the changelog says why we changed things, Git keeps what changed.\n\nUpdate the Google Drive backup script so it skips the .git folder.",
+  "note": "No Drive backup script yet? Leave out the last line.",
+  "source": "gitsetup"
+ },
+ {
+  "module": 6,
+  "lecture": 1,
+  "name": "task-manager",
+  "title": "Set up your task manager",
+  "text": "I am making a new task management system for all of our content tasks. Here are the things that each task must have that I want to track. Help me build a task management system for the same.\n\nEvery task must have a title and a description. Every description must contain a context of everything I need to get the task done. It must have a timeline which includes the date that I have planned to do it. It must have a priority based on how urgent and important it is. And either it must be linked to a content piece, or it must be linked to a project that I am doing in general, like managing emails or a campaign that I am working on.\n\nThese are the requirements.\nNumber one: I should be able to add and get to my tasks easily.\nNumber two: I should be able to see what tasks are pending, what tasks are coming up next and what tasks are blocked because of any reason.\nNumber three: If a task is missed, then it should keep coming back to me until I either reschedule it, delete it or archive it.\nNumber four: Every task must keep a dated log of its progress with all the updates that happen related to that task right in that file.\n\nHelp me make a system in which we will put these tasks in markdown files, and then we will track and manage all of these tasks as a part of managing our entire content creation process.\n\nNow onwards, whenever I give you feedback or propose changes to the system, make files where you will add those feedback, and these files will become the place that is your single source of truth for running the whole system.\n\nFor us to get started, I want you to make three sample tasks that you file into this folder, and set up all the required other files and SOPs on how we manage tasks, based on sensible defaults. Ask me any questions if required.",
+  "note": "If your needs differ, change the four numbered requirements first.",
+  "source": "task_setup"
+ },
+ {
+  "module": 6,
+  "lecture": 2,
+  "name": "fill-templates",
+  "title": "Fill in the sample templates",
+  "text": "Read every file in the templates folder. Fill the blanks in square brackets with my details from this folder, and ask me for anything you can't find. Then add the templates to the platform file and the packaging recipe, and link them from index.md.",
+  "note": "First download the sample templates from this site, and put the templates folder in your content folder.",
+  "source": "tpl_adapt"
+ },
+ {
+  "module": 6,
+  "lecture": 3,
+  "name": "calendar-setup",
+  "title": "Set up your content calendar",
+  "text": "Check calendar.html and README.md in this folder (README.md has the set-up prompts), and set up my content calendar system and my content production system. Ask me questions in case you need me to make important decisions, and then set this up for me with my brand, with my relevant use case.",
+  "note": "First download calendar.html and README.md from this site, and put both in your main content folder.",
+  "source": "cal_setup"
+ },
+ {
+  "module": 6,
+  "lecture": 4,
+  "name": "audit",
+  "title": "Run your first audit",
+  "text": "Run an audit of how we have worked together since the last audit. If there was no audit yet, look at the last month.\n\nRead our old chats, the transcripts, the session notes, my feedback files, the task files, and the changelog or the Git history. Look at every task we did: how much work it took, and how many rounds of feedback I had to give.\n\nLook for patterns, not one rule for every comment. Where do I give the same feedback again and again? Which things did you already have in the folder, but still missed? Where did we get stuck, redo work or miss a date? Is anything in the folder messy, spread over many files, or hard to find? Look at our content too: what we made, and what happened with it.\n\nKeep your notes in a file in an audits folder, named with today's date. Don't change anything else yet.\n\nThen bring me:\n1. What you found.\n2. What we could change: new rules, new or merged files, changes to how we work. For each one, why, and what we expect.\n3. All ideas in one list, easiest and most useful first.\n\nDiscuss them with me. After I pick, make the changes, add each one to the decision log, and update index.md.",
+  "note": "Use the strongest model you have, and give it time: this needs careful thinking.",
+  "source": "audit"
+ },
+ {
+  "module": 6,
+  "lecture": null,
+  "name": "title-helper",
+  "title": "Make the title helper",
+  "text": "Make a helper agent for my titles. Save it as .codex/agents/title-writer.toml in this folder, with this text:\n\nname = \"title-writer\"\ndescription = \"Writes the five YouTube title options for a video. Use it for the titles step of the packaging recipe.\"\nmodel = \"gpt-6.1-terra\"\nmodel_reasoning_effort = \"medium\"\ndeveloper_instructions = \"\"\"\nYou write YouTube title options for my videos.\n1. Read templates/youtube-title.md in full, including its Feedback section, and follow it exactly. Feedback wins over everything else in it.\n2. Read the script the caller names, all of it.\n3. Return only the five numbered options in the template's format, each with its character count.\nDo not write or change any file. The caller saves your list.\n\"\"\"\n\nThen add this line at the end of the titles step in my packaging recipe: \"For the titles, spawn the title-writer agent, wait for it, and put its list in the titles file.\"",
+  "note": "For ChatGPT Plus only. Afterwards, open the folder in the ChatGPT app (Codex mode) and say yes when it asks to trust the folder.",
+  "source": "helper_make"
+ }
+]

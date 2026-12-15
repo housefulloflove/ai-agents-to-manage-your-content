@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Set up the backup: copy the prompt</title><link rel="stylesheet" href="../../../site.css">
+<style>
+button.btn{width:calc(100% - 4px);cursor:pointer}
+.prompt{background:#2a2a2a;color:#fff;border-radius:14px;padding:1rem 1.1rem;margin:1rem 0 0;font:.95rem/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body>
+<header class="site-head"><div class="wrap"><a href="../../../">Use AI and Agents to Manage Your Content</a></div></header>
+<main class="wrap">
+<p class="eyebrow">Module 5, Lecture 2</p>
+<h1>Set up the backup</h1>
+<p>Open your AI app in your content folder and paste it into a new chat.</p>
+<p>Before you send it, replace [your Drive folder&#x27;s address] with the address of your Google Drive folder.</p>
+<button type="button" class="btn big" id="copy">Copy prompt</button>
+<p class="quiet">Or select all the text in the box and copy it.</p>
+<pre class="prompt" id="prompt">Here onwards, we will maintain a change log and versioning of the entire folder.
+
+With a log of every time we back this up to the google drive folder here: [your Drive folder&#x27;s address] (where we copy, replace and update all the files in the folder there).
+
+Right before we do that, we&#x27;ll make a change log entry to write down everything that changed between the previous backup and this one. You can make a script for yourself that does this copy-replace at the destination.
+
+Whenever we start and close sessions we will remember to keep the changelog updated with whatever is happening. In there, keep a track of what is backed up and what isn&#x27;t yet backed up.
+
+For every change log, we will date our changes, and the version of the folder is based on the date.
+
+As we work ahead, you can also suggest important points at which you would want to back up the folder.</pre>
+<a class="back" href="../../../">← All course files</a>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var b = this, p = document.getElementById('prompt');
+  function show(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy prompt'; }, 2500); }
+  function pick() { getSelection().selectAllChildren(p); show('Selected: press Ctrl+C (Cmd+C on a Mac)'); } // no clipboard access
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.textContent).then(function () { show('Copied'); }, pick);
+  else pick();
+});
+</script>
+</main>
+<footer class="site-foot"><div class="wrap">From the course <em>Use AI and Agents to Manage Your Content</em> on WebVeda · by Naman Hajela</div></footer>
+</body></html>
