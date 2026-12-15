@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Start your brand interview: copy the prompt</title><link rel="stylesheet" href="../../../site.css">
+<style>
+button.btn{width:calc(100% - 4px);cursor:pointer}
+.prompt{background:#2a2a2a;color:#fff;border-radius:14px;padding:1rem 1.1rem;margin:1rem 0 0;font:.95rem/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+</style></head><body>
+<header class="site-head"><div class="wrap"><a href="../../../">Use AI and Agents to Manage Your Content</a></div></header>
+<main class="wrap">
+<p class="eyebrow">Module 4, Lecture 1</p>
+<h1>Start your brand interview</h1>
+<p>Open your AI app in your content folder and paste it into a new chat.</p>
+<p>You can also write this prompt in your own words. What matters is what it asks for, not the exact words.</p>
+<button type="button" class="btn big" id="copy">Copy prompt</button>
+<p class="quiet">Or select all the text in the box and copy it.</p>
+<pre class="prompt" id="prompt">Let&#x27;s build my brand system. Keep it in a new folder called brand.
+
+Ask me questions that help us build a brand system in this folder. In those questions, ask me about my communication style, especially about my visual style. And catalog any assets that I have.
+
+Act as an assistant and guide in this, and help me build the system together, starting from my values, who my audience is and how I want my audience to perceive me. Starting from that understanding, help me get to my decisions, or justify the ones I have already made.
+
+Ask about how I write, my colours, my fonts, the kind of photos and art I like, busy or minimal, and how things sit on a page. Ask me for my logo, my font files and my photos, and save them in the brand folder.
+
+For every decision, ask me why, and write the why under it. If I can&#x27;t decide, show me two or three options with examples of how they would look for me, and save them as options we will try.
+
+Give every colour and font a name of its own, like main colour or heading font, and write its exact value in one place only. Everywhere else, use the name.
+
+Once you have understood, write this all down in a systematic way: one file for my core idea, my voice and my reasons, and other files for the decisions. Then add a line to index.md: for any design or brand work, read the brand folder first.</pre>
+<a class="back" href="../../../">← All course files</a>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var b = this, p = document.getElementById('prompt');
+  function show(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy prompt'; }, 2500); }
+  function pick() { getSelection().selectAllChildren(p); show('Selected: press Ctrl+C (Cmd+C on a Mac)'); } // no clipboard access
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.textContent).then(function () { show('Copied'); }, pick);
+  else pick();
+});
+</script>
+</main>
+<footer class="site-foot"><div class="wrap">From the course <em>Use AI and Agents to Manage Your Content</em> on WebVeda · by Naman Hajela</div></footer>
+</body></html>

@@ -10,6 +10,15 @@
  },
  {
   "module": 4,
+  "lecture": 1,
+  "name": "brand-interview",
+  "title": "Start your brand interview",
+  "text": "Let's build my brand system. Keep it in a new folder called brand.\n\nAsk me questions that help us build a brand system in this folder. In those questions, ask me about my communication style, especially about my visual style. And catalog any assets that I have.\n\nAct as an assistant and guide in this, and help me build the system together, starting from my values, who my audience is and how I want my audience to perceive me. Starting from that understanding, help me get to my decisions, or justify the ones I have already made.\n\nAsk about how I write, my colours, my fonts, the kind of photos and art I like, busy or minimal, and how things sit on a page. Ask me for my logo, my font files and my photos, and save them in the brand folder.\n\nFor every decision, ask me why, and write the why under it. If I can't decide, show me two or three options with examples of how they would look for me, and save them as options we will try.\n\nGive every colour and font a name of its own, like main colour or heading font, and write its exact value in one place only. Everywhere else, use the name.\n\nOnce you have understood, write this all down in a systematic way: one file for my core idea, my voice and my reasons, and other files for the decisions. Then add a line to index.md: for any design or brand work, read the brand folder first.",
+  "note": "You can also write this prompt in your own words. What matters is what it asks for, not the exact words.",
+  "source": "brand"
+ },
+ {
+  "module": 4,
   "lecture": 2,
   "name": "graphics-setup",
   "title": "Set up how your AI makes graphics",
