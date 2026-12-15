@@ -46,6 +46,15 @@
  },
  {
   "module": 6,
+  "lecture": 1,
+  "name": "scheduling-assistant",
+  "title": "Start your scheduling assistant",
+  "text": "Help me plan my week. Schedule my week on the basis of the effort you think is required for all the tasks that we have open. What should I do today, and what should I do tomorrow? Ask me any questions where you have missing gaps. Keep in mind the scheduled publish dates for all of the content pieces. If you don't have them, I will tell them to you.\n\nSave your scheduling SOP as a scheduling assistant, and every learning that you have as a scheduling assistant. Regularly keep a track of that in a scheduling assistant SOP file, and link it from index.md.\n\nThe task management stuff is very objective, and we do it mechanically. The scheduling assistant stuff is where you actually help me get those tasks done.",
+  "note": "Set up your task manager first. Then tell it how long things really take, for example: \"The script took four hours.\"",
+  "source": "scheduler"
+ },
+ {
+  "module": 6,
   "lecture": 2,
   "name": "fill-templates",
   "title": "Fill in the sample templates",
