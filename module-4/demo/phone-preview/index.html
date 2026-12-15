@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phone preview demo · Padhai Wala Rohit (a made-up creator)</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Mukta:wght@600;700&display=swap">
+<style>
+:root {
+  --padhai-yellow: #FFD43B;
+  --board-blue: #1B2A6B;
+  --chalk-white: #FFFFFF;
+
+  --heading-font: "Poppins", "Arial Black", sans-serif;
+  --body-font: "Mukta", "Nirmala UI", sans-serif;
+
+  --cover-title-size: 130px;
+  --cover-tag-size: 54px;
+  --cover-corner-size: 40px;
+}
+</style>
+<style>
+*{box-sizing:border-box}html{min-height:100%;background:var(--padhai-yellow)}body{margin:0;min-height:100vh;color:var(--board-blue);font-family:var(--body-font);background:var(--padhai-yellow)}button,textarea{font:inherit}.page{max-width:900px;margin:0 auto;padding:28px 18px 38px}.page-head{text-align:center;margin:0 auto 18px}.page-head .eyebrow{margin:0;font:800 15px var(--heading-font);letter-spacing:1.5px;text-transform:uppercase}.page-head h1{font:800 30px/1.1 var(--heading-font);margin:8px 0}.page-head p{margin:0;font:600 17px var(--body-font)}.phone{width:min(100%,420px);margin:0 auto;background:var(--chalk-white);border:3px solid var(--board-blue);border-radius:34px;padding:10px;box-shadow:0 22px 55px rgb(27 42 107 / 18%)}.speaker{height:14px;width:78px;background:var(--board-blue);border-radius:10px;margin:0 auto 8px}.post{overflow:hidden;border-radius:20px;background:var(--chalk-white)}.profile{height:62px;padding:9px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid rgb(27 42 107 / 14%)}.avatar{height:38px;width:38px;display:grid;place-items:center;border-radius:50%;background:var(--board-blue);color:var(--chalk-white);font:800 18px var(--heading-font)}.identity{min-width:0;flex:1}.name{font:800 15px var(--heading-font);white-space:nowrap}.subname{font:600 12px var(--body-font);opacity:.8}.menu{font:800 24px var(--heading-font);letter-spacing:2px;line-height:1}.rail-wrap{position:relative}.rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;touch-action:pan-x pan-y}.rail::-webkit-scrollbar{display:none}.slide-page{flex:0 0 100%;min-width:100%;scroll-snap-align:start}.slide-image{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:contain;background:var(--padhai-yellow)}.notes{padding:12px 14px 14px;background:var(--chalk-white)}.notes label{display:block;margin:0 0 6px;font:800 14px var(--heading-font)}.notes textarea{display:block;width:100%;min-height:70px;resize:vertical;border:2px solid var(--board-blue);border-radius:12px;background:var(--chalk-white);color:var(--board-blue);padding:9px 11px;font:600 15px/1.35 var(--body-font);outline:none}.notes textarea:focus{box-shadow:0 0 0 3px rgb(27 42 107 / 16%)}.notes textarea::placeholder{color:var(--board-blue);opacity:.62}.nav{height:45px;display:flex;align-items:center;justify-content:space-between;padding:0 5px}.dots{display:flex;align-items:center;gap:9px}.arrow-btn{border:2px solid var(--board-blue);border-radius:10px;background:var(--chalk-white);color:var(--board-blue);padding:6px 12px;font:800 13px var(--heading-font);cursor:pointer}.arrow-btn:disabled{opacity:.35;cursor:default}.dot{width:9px;height:9px;border:0;border-radius:50%;padding:0;background:var(--board-blue);opacity:.24;cursor:pointer}.dot.active{opacity:1;transform:scale(1.2)}.slide-count{text-align:center;margin:0 0 10px;font:700 13px var(--body-font)}.copy-button{display:block;width:100%;border:0;border-radius:14px;padding:13px 16px;background:var(--board-blue);color:var(--chalk-white);font:800 16px var(--heading-font);cursor:pointer}.copy-button:hover{filter:brightness(1.12)}.copy-button:focus-visible,.dot:focus-visible{outline:3px solid var(--board-blue);outline-offset:3px}.copy-status{min-height:22px;margin:7px 0 0;text-align:center;font:700 13px var(--body-font)}.footer-note{text-align:center;margin:13px 0 0;font:600 13px var(--body-font);opacity:.78}@media(max-width:480px){.page{padding:14px 10px 22px}.page-head{margin-bottom:12px}.page-head h1{font-size:25px}.phone{border-radius:26px;padding:8px}.post{border-radius:16px}.slide-image{width:100%}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="page-head"><p class="eyebrow">Padhai Wala Rohit</p><h1>Carousel preview</h1><p>Swipe left or right. Add notes under each slide.</p></header>
+<section class="phone" aria-label="Phone-style carousel preview">
+<div class="speaker" aria-hidden="true"></div>
+<div class="post">
+<div class="profile"><div class="avatar" aria-hidden="true">P</div><div class="identity"><div class="name">Padhai Wala Rohit</div><div class="subname">Class 10 · MP Board</div></div><span class="menu" aria-hidden="true">···</span></div>
+<div class="rail-wrap"><div class="rail" id="rail" aria-label="Swipe through the five slides"><section class="slide-page" aria-label="Slide 1 of 5"><img class="slide-image" src="slide-1.png" alt="Word-to-equation carousel slide 1"><div class="notes"><label for="note-1">Your notes · Slide 1</label><textarea id="note-1" data-note="0" placeholder="Add a note for this slide..."></textarea></div></section>
+<section class="slide-page" aria-label="Slide 2 of 5"><img class="slide-image" src="slide-2.png" alt="Word-to-equation carousel slide 2"><div class="notes"><label for="note-2">Your notes · Slide 2</label><textarea id="note-2" data-note="1" placeholder="Add a note for this slide..."></textarea></div></section>
+<section class="slide-page" aria-label="Slide 3 of 5"><img class="slide-image" src="slide-3.png" alt="Word-to-equation carousel slide 3"><div class="notes"><label for="note-3">Your notes · Slide 3</label><textarea id="note-3" data-note="2" placeholder="Add a note for this slide..."></textarea></div></section>
+<section class="slide-page" aria-label="Slide 4 of 5"><img class="slide-image" src="slide-4.png" alt="Word-to-equation carousel slide 4"><div class="notes"><label for="note-4">Your notes · Slide 4</label><textarea id="note-4" data-note="3" placeholder="Add a note for this slide..."></textarea></div></section>
+<section class="slide-page" aria-label="Slide 5 of 5"><img class="slide-image" src="slide-5.png" alt="Word-to-equation carousel slide 5"><div class="notes"><label for="note-5">Your notes · Slide 5</label><textarea id="note-5" data-note="4" placeholder="Add a note for this slide..."></textarea></div></section></div></div>
+<div class="nav" aria-label="Choose a slide"><button class="arrow-btn" id="back-slide" type="button" aria-label="Previous slide">Back</button><div class="dots"><button class="dot active" type="button" aria-label="Go to slide 1" data-dot="0"></button><button class="dot" type="button" aria-label="Go to slide 2" data-dot="1"></button><button class="dot" type="button" aria-label="Go to slide 3" data-dot="2"></button><button class="dot" type="button" aria-label="Go to slide 4" data-dot="3"></button><button class="dot" type="button" aria-label="Go to slide 5" data-dot="4"></button></div><button class="arrow-btn" id="next-slide" type="button" aria-label="Next slide">Next</button></div>
+<p class="slide-count" id="slide-count" aria-live="polite">Slide 1 of 5</p>
+<button class="copy-button" id="copy-notes" type="button">Copy all notes</button>
+<p class="copy-status" id="copy-status" aria-live="polite"></p>
+<textarea id="copy-fallback" aria-label="Notes to copy manually" readonly hidden style="display:none;width:100%;min-height:180px;margin-top:12px;padding:12px;border:2px solid #1c347d;border-radius:12px;font:inherit;box-sizing:border-box"></textarea>
+</div>
+</section>
+<p class="footer-note">Notes stay in this browser on this device.</p>
+</main>
+<script>
+(()=>{
+  const rail=document.getElementById('rail');
+  const pages=[...document.querySelectorAll('.slide-page')];
+  const dots=[...document.querySelectorAll('.dot')];
+  const boxes=[...document.querySelectorAll('textarea[data-note]')];
+  const counter=document.getElementById('slide-count');
+  const status=document.getElementById('copy-status');
+  const fallback=document.getElementById('copy-fallback');
+  const back=document.getElementById('back-slide');
+  const next=document.getElementById('next-slide');
+  const key='phone-preview-demo-notes-v1';
+  let notes=Array(5).fill('');
+  try{
+    const saved=JSON.parse(localStorage.getItem(key)||'[]');
+    if(Array.isArray(saved)) notes=notes.map((_,i)=>typeof saved[i]==='string'?saved[i]:'');
+  }catch{}
+  boxes.forEach((box,i)=>{
+    box.value=notes[i];
+    box.addEventListener('input',()=>{
+      notes[i]=box.value;
+      try{localStorage.setItem(key,JSON.stringify(notes))}catch{}
+      status.textContent='Notes saved in this browser.';
+    });
+  });
+  function activeIndex(){return Math.max(0,Math.min(4,Math.round(rail.scrollLeft/rail.clientWidth)))}
+  function sync(){
+    const i=activeIndex();
+    dots.forEach((d,j)=>{d.classList.toggle('active',j===i);d.setAttribute('aria-current',j===i?'true':'false')});
+    counter.textContent='Slide '+(i+1)+' of 5';
+    back.disabled=i===0;
+    next.disabled=i===4;
+  }
+  function goTo(i){const n=Math.max(0,Math.min(4,i));rail.scrollTo({left:pages[n].offsetLeft,behavior:'smooth'})}
+  let timer;
+  rail.addEventListener('scroll',()=>{clearTimeout(timer);timer=setTimeout(sync,70)},{passive:true});
+  dots.forEach((dot,i)=>dot.addEventListener('click',()=>goTo(i)));
+  back.addEventListener('click',()=>goTo(activeIndex()-1));
+  next.addEventListener('click',()=>goTo(activeIndex()+1));
+  async function copyText(text){
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      try{await navigator.clipboard.writeText(text);return true}catch{}
+    }
+    const temp=document.createElement('textarea');
+    temp.value=text;
+    temp.setAttribute('readonly','');
+    temp.style.position='fixed';
+    temp.style.left='-9999px';
+    temp.style.top='0';
+    document.body.appendChild(temp);
+    temp.focus();
+    temp.select();
+    temp.setSelectionRange(0,temp.value.length);
+    let copied=false;
+    try{copied=document.execCommand('copy')}catch{}
+    temp.remove();
+    return copied;
+  }
+  document.getElementById('copy-notes').addEventListener('click',async()=>{
+    const text=notes.map((note,i)=>'Slide '+(i+1)+':\n'+(note.trim()||'(no notes)')).join('\n\n');
+    fallback.hidden=true;
+    fallback.style.display='none';
+    if(await copyText(text)){
+      status.textContent='All five notes copied.';
+    }else{
+      fallback.value=text;
+      fallback.hidden=false;
+      fallback.style.display='block';
+      fallback.focus();
+      fallback.select();
+      fallback.setSelectionRange(0,fallback.value.length);
+      status.textContent='Clipboard access is blocked. Notes are selected below; press Ctrl+C to copy.';
+    }
+  });
+  window.addEventListener('resize',()=>rail.scrollTo({left:activeIndex()*rail.clientWidth}));
+  sync();
+})();
+</script>
+</body>
+</html>
