@@ -91,6 +91,15 @@
  },
  {
   "module": 6,
+  "lecture": 4,
+  "name": "decision-log",
+  "title": "Start your decision log",
+  "text": "Start a decision log for our folder: one file, decisions.md, linked from index.md. From now on, whenever we decide something that changes how we make content or how we work together, add an entry. Write the reasoning first:\n- The date, and the decision in one line.\n- What used to happen, and what was not working.\n- What we knew then, and why we chose this.\n- What we will do now, and which files changed.\n- What we expect, and when we will check it.\n\nAsk me questions if the reason is not clear. At every audit, read the log and tell me which decisions are due for a check.\n\nStart now: ask me about the last [three] big changes we made, and log them.",
+  "note": "Change [three] to how many past changes you want to log.",
+  "source": "decisions"
+ },
+ {
+  "module": 6,
   "name": "title-helper",
   "title": "Make the title helper (ChatGPT Plus)",
   "text": "Make a helper agent for my titles. Save it as .codex/agents/title-writer.toml in this folder, with this text:\n\nname = \"title-writer\"\ndescription = \"Writes the five YouTube title options for a video. Use it for the titles step of the packaging recipe.\"\nmodel = \"gpt-6.1-terra\"\nmodel_reasoning_effort = \"medium\"\ndeveloper_instructions = \"\"\"\nYou write YouTube title options for my videos.\n1. Read templates/youtube-title.md in full, including its Feedback section, and follow it exactly. Feedback wins over everything else in it.\n2. Read the script the caller names, all of it.\n3. Return only the five numbered options in the template's format, each with its character count.\nDo not write or change any file. The caller saves your list.\n\"\"\"\n\nThen add this line at the end of the titles step in my packaging recipe: \"For the titles, spawn the title-writer agent, wait for it, and put its list in the titles file.\"",
