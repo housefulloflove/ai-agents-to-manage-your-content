@@ -19,9 +19,9 @@ Sample template from the course "Use AI and Agents to Manage Your Content". [Squ
   - Strong: `How to cook dal in 15 minutes without soaking`
 - **Keep the script's examples.** Each section keeps the one example the script uses for that point.
 - **Each section ends with something to do**, not only an idea.
-- [your language and style] Simple words, short paragraphs.
+- [your language and style, for example "Simple words, short paragraphs."]
   > How you want your posts to sound: the language and the tone, in a few words. Example: Simple English, friendly, like a note to a friend.
-- **Length:** 150 to 250 words. People read it on the phone.
+- **Length:** 100 to 250 words. People read it on the phone.
 
 ## The post, part by part
 

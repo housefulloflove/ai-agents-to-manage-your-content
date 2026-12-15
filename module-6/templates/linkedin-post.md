@@ -11,6 +11,16 @@ Sample template from the course "Use AI and Agents to Manage Your Content". [Squ
 **Purpose:** my LinkedIn post when a long video goes out. The readers are [who reads you on LinkedIn, for example "people in my industry and brands I work with"], not always my viewers. I talk to them as a peer, not as a seller.
 > Who reads your LinkedIn posts, in a few words. Look at who likes and comments on them.
 
+## Guidelines
+
+- **Simple English**, short sentences, first person ("I make...", "My viewers...").
+- **Read first:** the final script. Facts about me: my files about me and my content.
+- **A reader should learn one thing from the post alone**, even without the video.
+  - Weak: `I made a video with some useful tips.`
+  - Strong: `Most people soak lentils overnight. Red masoor doesn't need it: it cooks in 12 minutes.`
+- No big claims, no "game changer", no emoji lists, no numbers of views or followers.
+- **Length:** 60 to 150 words. LinkedIn allows about 3,000 characters.
+
 ## The post, part by part
 
 Start with a hook, say 3 to 4 lines about the video, write "Link in the comments", add 2 or 3 hashtags. The link goes in the first comment.
@@ -36,16 +46,6 @@ First comment (post it right after the post):
 Full video: [video link, added when it is up]
 > Leave it as it is. You paste the video's link here once the video is up.
 ```
-
-## Writing guidelines
-
-- **Simple English**, short sentences, first person ("I make...", "My viewers...").
-- **Read first:** the final script. Facts about me: my files about me and my content.
-- **A reader should learn one thing from the post alone**, even without the video.
-  - Weak: `I made a video with some useful tips.`
-  - Strong: `Most people soak lentils overnight. Red masoor doesn't need it: it cooks in 12 minutes.`
-- No big claims, no "game changer", no emoji lists, no numbers of views or followers.
-- **Length:** 80 to 150 words. LinkedIn allows about 3,000 characters.
 
 ## Checklist before you save
 

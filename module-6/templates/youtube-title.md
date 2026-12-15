@@ -29,7 +29,7 @@ Out of these examples and these guidelines, find a few titles that work for the 
 - **Read the script first**, and look at the final thumbnail, so the title does not just repeat the thumbnail's words.
 - **The test for every option:** would [who watches, for example "a working parent who cooks after office"] type these words into YouTube search?
   > The kind of person who watches your videos most, in a few words. Picture one real viewer.
-- **Five different angles, not one idea five times.** Pick from: the viewer's own question; the topic with the words people search; one concrete thing from the script (a number, a step, an example); the line to remember.
+- **Five different angles, not one idea five times.** Use these five, one each: the viewer's own question; the topic with the words people search; one concrete thing from the script (a number, a step, an example); the line to remember; who the video is for.
 - **Length:** the main words in the first 40 characters (phones cut the rest). Under 70 characters is best; 100 is YouTube's limit.
 - [your language and style, for example "Simple English. A plain question is best."]
   > How you want your titles to sound: the language and the tone, in a few words.
@@ -44,7 +44,7 @@ Write each option like this, in `youtube-title-options.md` in the package, with 
 {{n}}. {{title}} ({{characters}})
 > {{n}}: the option's number, 1 to 5.
 > {{title}}: the title, following the guideline above. Example: Dal in 15 minutes? Here's how
-> {{characters}}: the title's length in characters, spaces included. Example: 30
+> {{characters}}: the title's length in characters, spaces included. Example: 29
    Angle: {{angle}}. Someone would search: "{{search_words}}"
    > {{angle}}: which angle this option uses, in a few words. No two options share an angle. Example: the viewer's question
    > {{search_words}}: the 2 to 5 words a viewer would type that this title matches, in lowercase. Example: dal in 15 minutes
@@ -57,12 +57,18 @@ In the chat, send only the five titles, numbered, and ask which one. When I pick
 A cooking video, "15-minute dal for busy weeknights":
 
 ```
-1. 15-Minute Dal Tadka for Busy Weeknights (40)
+Picked: waiting
+
+1. 15-Minute Dal Tadka for Busy Weeknights (39)
    Angle: the topic with search words. Someone would search: "quick dal tadka"
-2. Dal in 15 minutes? Here's how (30)
+2. Dal in 15 minutes? Here's how (29)
    Angle: the viewer's question. Someone would search: "dal in 15 minutes"
 3. One pot, no soaking: weeknight dal (34)
    Angle: one concrete thing from the script. Someone would search: "dal without soaking"
+4. Masoor for speed, tadka for taste (33)
+   Angle: the line to remember. Someone would search: "masoor dal tadka"
+5. Weeknight dal for working parents (33)
+   Angle: who the video is for. Someone would search: "easy dinner after office"
 ```
 
 ## Feedback

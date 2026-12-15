@@ -66,7 +66,7 @@ You don't need to soak this dal. At all.
 Red masoor cooks in 12 minutes, straight from the packet.
 Save this for your next busy weeknight
 Full video on YouTube: [your channel name]
-#dal #quickrecipes #weeknightdinner
+#quickrecipes #dal #weeknightdinner
 ```
 
 ## Feedback

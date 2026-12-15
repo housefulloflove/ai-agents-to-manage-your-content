@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Content calendar</title>
+<script>
+/* ============================== CHANGE ME (start) ==============================
+
+GUIDE FOR YOUR AI
+- Change only the values inside CONFIG below, between "CHANGE ME (start)" and "CHANGE ME (end)".
+- Never touch anything below "CHANGE ME (end)". Keep every name on the left of a ":" as it is;
+  change only the value on the right. Keep the quotes and commas.
+- Read README.md in the same folder first. It explains the folder layout.
+- When done, reply "done" and list what you changed, one line each.
+- EXCEPTION: if the user asks you to ADD A VIEW (for example a timeline), you may add code below the end line,
+  but only by following the "VIEWS" comment in the page code: one new entry in VIEWS plus one draw function.
+  Do not change how the folder is read, how dates are saved, or how the existing views work.
+
+SETUP PROMPTS (copy one and give it to your AI)
+
+PROMPT A - make this calendar fit my folder:
+  "Read README.md in my content folder. Then open calendar.html and read the CHANGE ME part at the top.
+   Look at my folder and change only CONFIG so the calendar reads my folder: my folder names (including my
+   four stage folders), the words I use in my task-details.md files, my platforms, my statuses, and my brand
+   name and colour. Do not change anything else in calendar.html. Reply 'done' and list what you changed."
+  (Hinglish mein bhi bol sakte ho: "README.md padho, phir calendar.html ka CHANGE ME wala hissa mere folder
+   aur mere brand ke hisaab se badlo. Baaki kuch mat chhedna.")
+
+PROMPT B - put my content folder into this layout (safe: backup first, plan first):
+  "Read README.md in my content folder. It explains a layout: content-production has four stage folders
+   (idea, in-progress, ready-to-publish, published). Each content piece is ONE folder inside the stage it is in,
+   with its task-details.md, writing and design folders (and optional package, thumbnail, assets). non-content
+   holds tasks that are not content. STEP 1: make a full backup copy of my whole folder, next to it, with
+   today's date in its name, and tell me where it is. STEP 2: look at my whole folder (scripts, graphics,
+   tasks, ideas) and show me a plan: which piece folder each file goes in, and which stage each piece is in.
+   Move nothing yet. STEP 3: only after I say yes, rearrange the files, write one task-details.md per piece
+   (date, platforms, tasks), make each idea a piece folder in the idea stage, and write index.md as a short
+   status summary. Never delete anything. Leave the backup alone. At the end, tell me what moved."
+  (Hinglish: "README.md padho. Pehle poore folder ka backup lo, phir plan dikhao, meri haan ke baad hi
+   rearrange karo. Kuch delete mat karna.")
+*/
+const CONFIG = {
+  // (a) FIELD NAMES: the word YOUR task-details.md files use for each thing (the word before the ":")
+  fields: {
+    title: "title",          // name of the piece
+    publish: "publish",      // publish date, like 2026-12-19 18:00 (the time can be here too)
+    time: "",                // only if your time is on its own line (like "time: 18:00"); else leave ""
+    platforms: "platforms",  // where it goes, separated by commas: YouTube, Instagram
+    status: "status",        // one word from the statuses list below
+    owner: "owner",          // who is in charge of the piece (optional line)
+  },
+  // (b) BRAND: shown at the top of the page
+  brand: {
+    name: "Padhai Wala Rohit · content calendar (demo)",  // your brand or channel name
+    colour: "#1f6feb",         // main colour for buttons and the top bar line
+    logo: "",                  // optional: a picture next to the name, like "brand/logo.png" (path from this file) or a data: link; "" = no logo
+  },
+  // (c) FOLDERS, STATUSES, PLATFORMS
+  contentFolder: "content-production", // folder that holds one folder per content piece
+  detailsFile: "task-details.md",      // the file in each piece folder with its date, platforms, status, tasks
+  nonContentFolder: "non-content",     // folder with tasks that are not content (shown grey on their due day)
+  plannedFile: "planned-ideas.md",     // OPTIONAL old-style ideas file (shown faded); ideas now live as folders in the first stage folder
+  stageFolders: ["idea", "in-progress", "ready-to-publish", "published"], // the 4 folders inside the content folder; the folder a piece sits in is its status
+  packageFolder: "package",            // optional folder inside a piece: its title, description and tags files
+  today: "2026-12-12",                           // "" = the real date. For a demo, put a date like "2026-12-12" so every recording shows the same days
+  statuses: ["idea", "scripting", "shooting", "editing", "ready", "scheduled", "posted"], // in order
+  doneStatuses: ["published", "posted"], // pieces with these statuses are never "at risk" (the last stage folder always counts, whatever it is called)
+  platformColours: {                   // colour for each platform; any platform not here is grey
+    "YouTube": "#e53935",
+    "YouTube Shorts": "#fb8c00",
+    "Instagram": "#d81b60",
+    "LinkedIn": "#1e88e5",
+    "WhatsApp channel": "#43a047",
+  },
+  atRiskDaysBefore: 1,                 // at risk if an open task is due less than this many days before publish
+  defaultTime: "18:00",                // time used when a piece gets a date for the first time
+  weekStartsOn: 1,                     // 1 = Monday, 0 = Sunday
+};
+/* ============================== CHANGE ME (end) ============================== */
+</script>
+<style>
+  /* Look: neutral on purpose. Your brand colour comes from CONFIG.brand.colour (--brand). */
+  :root { --brand: #1f6feb; --ink: #1d1d1f; --muted: #66666c; --line: #e3e3de; --bg: #f5f5f2; --risk: #c4271b; }
+  * { box-sizing: border-box; }
+  body { font: 14px/1.4 system-ui, "Segoe UI", Arial, sans-serif; margin: 0; background: var(--bg); color: var(--ink); }
+  header { padding: 10px 20px; background: #fff; border-bottom: 3px solid var(--brand); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  h1 { font-size: 18px; margin: 0 12px 0 0; display: flex; align-items: center; gap: 8px; }
+  h1 img { height: 28px; }
+  button { font: inherit; padding: 6px 12px; border: 1px solid #c9c9c4; border-radius: 6px; background: #fff; color: var(--ink); cursor: pointer; }
+  button:hover { background: #f0f0ec; }
+  button.main { background: var(--brand); color: #fff; border-color: var(--brand); }
+  #views { display: inline-flex; margin: 0 8px; }
+  #views button { border-radius: 0; margin-left: -1px; }
+  #views button:first-child { border-radius: 6px 0 0 6px; }
+  #views button:last-child { border-radius: 0 6px 6px 0; }
+  button.on, button.on:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+  #start { text-align: center; padding: 80px 16px; }
+  #start h1 { justify-content: center; font-size: 26px; margin-bottom: 16px; }
+  #start button { font-size: 20px; padding: 14px 28px; margin: 6px; }
+  #start p { color: #555; }
+  #app[hidden], #start[hidden] { display: none; }
+  #range { font-weight: 700; font-size: 16px; margin-left: 8px; }
+  #msg { padding: 10px 20px 4px; color: var(--muted); }
+  #filters { padding: 4px 20px 10px; display: flex; gap: 6px; flex-wrap: wrap; font-size: 13px; align-items: center; color: var(--muted); }
+  #filters button { padding: 3px 12px 3px 10px; border-radius: 999px; font-size: 13px; }
+  #filters button::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 6px; }
+  #filters button.off { opacity: .4; text-decoration: line-through; }
+  #grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; padding: 0 20px; }
+  .head { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; padding: 2px 8px; }
+  .day { background: #fff; border: 1px solid var(--line); border-radius: 8px; min-height: 112px; padding: 6px; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+  .day.week { min-height: 440px; }
+  .day.other { background: #fafaf8; }
+  .day.other .date, .day.other .card { opacity: .55; }
+  .day.today { border-color: var(--brand); box-shadow: inset 0 0 0 1px var(--brand); }
+  .day.over { background: #eaf1fd; }
+  .date { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+  .date b { font-size: 14px; color: var(--ink); min-width: 24px; height: 24px; padding: 0 5px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; }
+  .day.week .date b { font-size: 18px; min-width: 30px; height: 30px; border-radius: 15px; }
+  .day.today .date b { background: var(--brand); color: #fff; }
+  /* Cards: title clamps (full title in the pop-up), words never break in the middle */
+  .card { border: 1px solid var(--line); border-left: 4px solid var(--c); background: #fff; border-radius: 6px; padding: 6px 8px; font-size: 13px; cursor: pointer; min-width: 0; }
+  .card:hover, .card:focus-visible { box-shadow: 0 2px 8px rgba(0, 0, 0, .1); outline: none; }
+  .card[draggable="true"] { cursor: grab; }
+  .card .t { font-weight: 600; line-height: 1.3; overflow-wrap: break-word; hyphens: manual; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+  .day:not(.week) .card .t, #nodate .card .t { -webkit-line-clamp: 2; }
+  .meta { font-size: 12px; color: var(--muted); margin-top: 3px; display: flex; flex-wrap: wrap; gap: 1px 8px; }
+  .meta span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+  .meta i, .dlg-plat i { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--c); margin-right: 4px; }
+  .chips { margin-top: 5px; display: flex; flex-wrap: wrap; gap: 4px; }
+  .chip { display: inline-block; white-space: nowrap; font-size: 11px; font-weight: 600; padding: 1px 8px; border-radius: 999px; background: var(--tone, #ececea); color: #3a3a3a; }
+  .chip.risk { background: #fde7e5; color: var(--risk); }
+  .card.risk { border-color: #f0b4ae; border-left-color: var(--c); background: #fff7f6; }
+  .card.planned { opacity: .6; border-style: dashed; }
+  .card.task { border-left-color: #9a9a96; background: #f1f1ee; font-size: 12px; color: #4a4a4a; }
+  .card small { display: block; color: var(--muted); }
+  #nodate { padding: 16px 20px 32px; }
+  #nodate h3 { font-size: 14px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 0 0 8px; }
+  #nodate .list { display: flex; flex-wrap: wrap; gap: 8px; min-height: 40px; background: #fff; border: 1px dashed #c9c9c4; border-radius: 8px; padding: 8px; }
+  #nodate .card { width: 260px; }
+  /* Details pop-up (click a card) */
+  #details { border: 0; border-radius: 12px; padding: 0; width: min(560px, 92vw); max-height: 86vh; box-shadow: 0 20px 60px rgba(0, 0, 0, .25); color: var(--ink); }
+  #details::backdrop { background: rgba(20, 20, 20, .35); }
+  #details .in { padding: 20px 24px 22px; border-top: 6px solid var(--c); }
+  #details h2 { font-size: 20px; line-height: 1.3; margin: 0 36px 6px 0; overflow-wrap: break-word; }
+  #details .x { position: absolute; top: 14px; right: 14px; border: 0; font-size: 22px; line-height: 1; padding: 4px 8px; background: none; }
+  #details .when { font-size: 15px; font-weight: 600; }
+  #details .dlg-plat { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 6px 0; color: #444; }
+  #details .why { background: #fde7e5; color: var(--risk); border-radius: 6px; padding: 8px 10px; margin: 10px 0; }
+  #details h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 16px 0 6px; }
+  #details ul { list-style: none; margin: 0; padding: 0; }
+  #details li { display: flex; gap: 10px; padding: 5px 0; border-bottom: 1px solid #f0f0ec; }
+  #details li .who { margin-left: auto; color: var(--muted); white-space: nowrap; font-size: 13px; }
+  #details li.done { color: #8a8a8a; }
+  #details li.done .what { text-decoration: line-through; }
+  #details li.late .who { color: var(--risk); font-weight: 600; }
+  #details code { display: block; font-size: 13px; background: #f3f3f0; border-radius: 6px; padding: 8px 10px; }
+  #details code span { white-space: nowrap; }
+  .chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+  .date .wd { display: none; }
+  /* Small window (half screen, small laptop): Week becomes one row per day (an agenda), so nothing is squeezed;
+     Month keeps its 7 columns at a readable minimum width and scrolls sideways; platform names shrink to their dots */
+  @media (max-width: 999px) {
+    #grid[data-view="week"] { grid-template-columns: 1fr; }
+    #grid[data-view="week"] .head { display: none; }
+    .day.week { position: relative; min-height: 76px; padding-left: 96px; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); align-items: start; gap: 8px; }
+    .day.week .date { position: absolute; left: 8px; top: 6px; flex-direction: column; align-items: flex-start; gap: 0; }
+    .day.week .date .wd { display: block; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+    #grid[data-view="month"] { grid-template-columns: repeat(7, minmax(132px, 1fr)); overflow-x: auto; padding-bottom: 8px; }
+    .day:not(.week) .meta .p { font-size: 0; }
+    .day:not(.week) .meta .p i { margin-right: 0; }
+    .day:not(.week) .card { padding: 5px 6px; }
+    .day:not(.week) .chip { padding: 1px 6px; }
+  }
+</style>
+</head>
+<body>
+<div id="start">
+  <h1 class="brand"></h1>
+  <button class="main" id="open">Pick your main content folder (the one you use with your AI, where this file is)</button>
+  <button id="again" hidden></button>
+  <p>Any of these works: your main folder, or the content-production folder inside it.<br>Chrome or Edge will ask to let this page see and change the folder. Say yes.</p>
+  <p id="startNote"></p>
+</div>
+<div id="app" hidden>
+  <header>
+    <h1 class="brand"></h1>
+    <button id="change">Pick another folder</button>
+    <button id="reload">Reload</button>
+    <span id="views"></span>
+    <button id="prev">&larr;</button>
+    <button id="todayBtn">Today</button>
+    <button id="next">&rarr;</button>
+    <span id="range"></span>
+  </header>
+  <div id="msg"></div>
+  <div id="filters"></div>
+  <div id="grid"></div>
+  <div id="nodate"><h3>No date yet</h3><div class="list"></div></div>
+</div>
+<dialog id="details"></dialog>
+<input type="file" id="picker" webkitdirectory hidden>
+
+<script>
+// TESTABLE-START (no page code in this block, so it can be tested on its own)
+
+// Task lines look like: - [ ] Edit | Gaurav | 2026-12-17   ([x] means done)
+function parseTasks(text) {
+  const tasks = [];
+  for (const t of text.matchAll(/^\s*- \[([ xX])\]\s*(.*)$/gm)) {
+    const parts = t[2].split("|").map(s => s.trim());
+    tasks.push({ done: t[1] !== " ", what: parts[0] || "", who: parts[1] || "", due: (parts[2] || "").match(/\d{4}-\d{2}-\d{2}/)?.[0] || "" });
+  }
+  return tasks;
+}
+
+// Reads task-details.md. Top lines are between two "---" lines, each one "key: value".
+function parseDetails(text) {
+  text = text.replace(/^﻿/, "");
+  const fm = {};
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (m) for (const line of m[1].split(/\r?\n/)) {
+    const i = line.indexOf(":");
+    if (i > 0) fm[line.slice(0, i).trim()] = line.slice(i + 1).trim();
+  }
+  const f = CONFIG.fields;
+  const pm = (fm[f.publish] || "").match(/^(\d{4}-\d{2}-\d{2})(?:\s+(\d{1,2}:\d{2}))?/);
+  return {
+    title: fm[f.title] || "(no title)",
+    date: pm ? pm[1] : "", time: (f.time ? fm[f.time] : pm && pm[2]) || "",
+    platforms: (fm[f.platforms] || "").split(",").map(s => s.trim()).filter(Boolean),
+    status: (fm[f.status] || "").toLowerCase(),
+    owner: fm[f.owner] || "",
+    tasks: parseTasks(text),
+  };
+}
+
+// Reads planned-ideas.md. Idea lines look like: - 2026-12-29 | WhatsApp channel | Formula PDF | ideas/formula-pdf.md
+function parsePlanned(text) {
+  const ideas = [];
+  for (const m of text.matchAll(/^- (\d{4}-\d{2}-\d{2}|no date) \|([^|]*)\|([^|]*)\|?(.*)$/gm))
+    ideas.push({ date: m[1] === "no date" ? "" : m[1], platforms: m[2].split(",").map(s => s.trim()).filter(Boolean),
+                 title: m[3].trim(), link: m[4].trim(), status: "planned idea", tasks: [], planned: true });
+  return ideas;
+}
+
+const ymd = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+// Today as "YYYY-MM-DD": the real date, or CONFIG.today if it is set (for demos).
+const todayStr = () => CONFIG.today || ymd(new Date());
+
+// A piece inside a stage folder gets its status from that folder; the status line in the file is ignored then.
+// A loose piece (no stage folder, the old flat layout) uses the status line.
+function loadPiece(text, stage) {
+  const p = parseDetails(text);
+  return stage ? { ...p, status: stage.toLowerCase() } : p;
+}
+
+// First readable line of a package file (title, description or tags), for the popup.
+const firstLine = text => text.replace(/^﻿/, "").split(/\r?\n/).map(s => s.replace(/^#+\s*/, "").trim()).find(Boolean) || "";
+
+// Lists the package files of a piece folder: [{ name, first }]. read(fileHandle) returns the file text.
+async function readPackage(dir, read) {
+  const out = [];
+  try {
+    for await (const [name, h] of (await dir.getDirectoryHandle(CONFIG.packageFolder)).entries())
+      if (h.kind === "file" && /\.(md|txt)$/i.test(name)) out.push({ name, first: firstLine(await read(h)) });
+  } catch { /* no package folder */ }
+  return out;
+}
+
+// Number of days from date a to date b (both "YYYY-MM-DD").
+function daysBetween(a, b) {
+  return Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / 86400000);
+}
+
+// The day the calendar opens on: today, if today's week has something dated in it;
+// else the next date after today that has something (so it never opens on an empty week);
+// else (everything is in the past) the latest date; else today.
+function openingDay(dates, today) {
+  const add = n => new Date(Date.parse(today + "T00:00:00Z") + n * 86400000).toISOString().slice(0, 10);
+  const back = (new Date(today + "T00:00:00Z").getUTCDay() - CONFIG.weekStartsOn + 7) % 7;
+  if (dates.some(d => d >= add(-back) && d <= add(6 - back))) return today;
+  const sorted = [...dates].sort();
+  return sorted.find(d => d > today) || sorted.pop() || today;
+}
+
+// Returns the reason a piece is at risk, or "" if it is fine. today is "YYYY-MM-DD".
+function atRisk(piece, today) {
+  if (piece.planned || CONFIG.doneStatuses.includes(piece.status) || piece.status === CONFIG.stageFolders[CONFIG.stageFolders.length - 1].toLowerCase()) return ""; // the last stage folder always counts as done
+  for (const t of piece.tasks) {
+    if (t.done || !t.due) continue;
+    if (daysBetween(t.due, today) > 0) return `"${t.what}" is overdue (was due ${t.due})`;
+    if (piece.date && daysBetween(t.due, piece.date) < CONFIG.atRiskDaysBefore) return `"${t.what}" is due ${t.due}, too close to the publish date ${piece.date}`;
+  }
+  return "";
+}
+
+// Returns task-details.md text with only the publish line changed. Everything else stays the same.
+function setPublishDate(text, newDate) {
+  const m = text.match(/^(﻿?---\r?\n)([\s\S]*?)(\r?\n---)/);
+  if (!m) throw new Error("This file has no top lines between --- lines.");
+  const key = CONFIG.fields.publish, addTime = !CONFIG.fields.time;
+  const re = new RegExp("^(" + key + ":[ \\t]*)(.*)$", "m");
+  let fm = m[2];
+  if (re.test(fm)) {
+    fm = fm.replace(re, (all, start, old) => {
+      const time = (old.match(/\d{1,2}:\d{2}/) || [addTime ? CONFIG.defaultTime : ""])[0];
+      return (start.endsWith(" ") ? start : start + " ") + newDate + (time ? " " + time : "");
+    });
+  } else {
+    fm = fm + (m[1].endsWith("\r\n") ? "\r\n" : "\n") + key + ": " + newDate + (addTime ? " " + CONFIG.defaultTime : "");
+  }
+  return m[1] + fm + text.slice(m[1].length + m[2].length);
+}
+
+// Returns planned-ideas.md text with only the date of the idea with this title changed.
+function setPlannedDate(text, title, newDate) {
+  const parts = text.split(/(\r?\n)/); // keeps the line endings, so joining gives the same text back
+  const i = parts.findIndex(l => { const p = parsePlanned(l)[0]; return p && p.title === title; });
+  if (i < 0) throw new Error(`"${title}" is not in ${CONFIG.plannedFile} any more. Click Reload.`);
+  parts[i] = parts[i].replace(/^- (\d{4}-\d{2}-\d{2}|no date)/, "- " + newDate);
+  return parts.join("");
+}
+
+// Works out where the pieces are, whichever folder was picked. Returns null if nothing is found.
+// Returns { pieces: [{ dir, stage }], base: folder that holds planned-ideas and non-content (or null), where: text }
+async function findContent(root) {
+  const sub = async (dir, name) => { try { return await dir.getDirectoryHandle(name); } catch { return null; } };
+  const has = async (dir, name) => { try { await dir.getFileHandle(name); return true; } catch { return false; } };
+  const dirs = async dir => { const out = []; for await (const [, h] of dir.entries()) if (h.kind === "directory") out.push(h); return out; };
+  // pieces are [{ dir, stage }]: inside a stage folder, or loose (old flat layout, stage "")
+  const piecesIn = async (dir, stage = "") => {
+    const out = [];
+    for (const d of await dirs(dir)) {
+      if (!stage && CONFIG.stageFolders.includes(d.name)) out.push(...await piecesIn(d, d.name));
+      else if (await has(d, CONFIG.detailsFile)) out.push({ dir: d, stage });
+    }
+    return out;
+  };
+  let c = await sub(root, CONFIG.contentFolder);                        // 1. main folder
+  if (c) return { pieces: await piecesIn(c), base: root, where: `${root.name}/${CONFIG.contentFolder}` };
+  for (const d of await dirs(root)) {                                    // 2. main folder one level up
+    c = await sub(d, CONFIG.contentFolder);
+    if (c) return { pieces: await piecesIn(c), base: d, where: `${root.name}/${d.name}/${CONFIG.contentFolder}` };
+  }
+  const p = await piecesIn(root, CONFIG.stageFolders.includes(root.name) ? root.name : ""); // 3. the content-production folder itself (or one stage folder)
+  if (p.length) return { pieces: p, base: null, where: root.name };
+  if (await has(root, CONFIG.detailsFile)) return { pieces: [{ dir: root, stage: "" }], base: null, where: root.name }; // 4. one piece
+  return null;
+}
+// TESTABLE-END
+
+// ----- page code below: you rarely need to change this -----
+let items = [];           // pieces, planned ideas and non-content tasks found in the folder
+let rootHandle = null;    // the picked folder (Chrome/Edge only)
+const now = () => CONFIG.today ? new Date(CONFIG.today + "T00:00:00") : new Date();
+let view = "week";
+let cursor = now();  // a day inside the week or month on screen
+let placed = false;  // true once the calendar has jumped to its opening week (only on the first read of a folder)
+const hidden = new Set(); // platforms switched off in the filters
+const $ = id => document.getElementById(id);
+const today = todayStr;
+const say = t => { $("msg").textContent = t; };
+const lookedFor = () => `I looked for a "${CONFIG.contentFolder}" folder, or folders with a ${CONFIG.detailsFile} file, and found none. Pick your main content folder.`;
+
+async function readText(fh) {
+  // ignoreBOM keeps a starting BOM in the text, so writing back keeps the file the same
+  return new TextDecoder("utf-8", { ignoreBOM: true }).decode(await (await fh.getFile()).arrayBuffer());
+}
+async function writeText(fh, text) { const w = await fh.createWritable(); await w.write(text); await w.close(); }
+
+// Remember the chosen folder in this browser (IndexedDB), so next time it opens in one click.
+function db(mode, value) {
+  return new Promise(res => {
+    const r = indexedDB.open("content-calendar", 1);
+    r.onupgradeneeded = () => r.result.createObjectStore("h");
+    r.onerror = () => res(null);
+    r.onsuccess = () => {
+      const s = r.result.transaction("h", mode === "put" ? "readwrite" : "readonly").objectStore("h");
+      // one memory per calendar file: every file:// page shares this store, so two calendars must not share one key
+      const q = mode === "put" ? s.put(value, location.pathname) : s.get(location.pathname);
+      q.onsuccess = () => res(q.result); q.onerror = () => res(null);
+    };
+  });
+}
+
+async function readWithApi() {
+  const found = await findContent(rootHandle);
+  if (!found) { show(false); return $("startNote").textContent = lookedFor(); }
+  items = [];
+  for (const { dir, stage } of found.pieces) {
+    const fh = await dir.getFileHandle(CONFIG.detailsFile);
+    items.push({ id: (stage ? stage + "/" : "") + dir.name, handle: fh, package: await readPackage(dir, readText), ...loadPiece(await readText(fh), stage) });
+  }
+  if (found.base) {
+    try {
+      const fh = await found.base.getFileHandle(CONFIG.plannedFile);
+      parsePlanned(await readText(fh)).forEach(p => items.push({ id: "idea:" + p.title, handle: fh, ...p }));
+    } catch { /* no planned-ideas.md yet */ }
+    try {
+      for await (const [name, h] of (await found.base.getDirectoryHandle(CONFIG.nonContentFolder)).entries())
+        if (h.kind === "file" && name.endsWith(".md")) addTasks(await readText(h));
+    } catch { /* no non-content folder yet */ }
+  }
+  done(` Reading ${found.where}.` + (found.base ? "" : ` Pick your main folder to also see ${CONFIG.plannedFile} and ${CONFIG.nonContentFolder}.`));
+}
+
+function addTasks(text) {
+  parseTasks(text).filter(t => t.due && !t.done).forEach(t => items.push({ id: "task:" + t.what, task: true, date: t.due, title: t.what, who: t.who, platforms: [], tasks: [] }));
+}
+
+async function readWithInput(files) {
+  items = [];
+  const stageOf = name => CONFIG.stageFolders.includes(name) ? name : "";
+  const pk = {}; // package files by piece id
+  for (const f of files) {
+    const p = f.webkitRelativePath.split("/"), n = p.length;
+    if (p[n - 1] === CONFIG.detailsFile) { const st = stageOf(p[n - 3]); items.push({ id: (st ? st + "/" : "") + p[n - 2], ...loadPiece(await f.text(), st) }); }
+    else if (p[n - 2] === CONFIG.packageFolder && /\.(md|txt)$/i.test(p[n - 1])) { const st = stageOf(p[n - 4]); (pk[(st ? st + "/" : "") + p[n - 3]] ||= []).push({ name: p[n - 1], first: firstLine(await f.text()) }); }
+    else if (p[n - 1] === CONFIG.plannedFile && !p.includes(CONFIG.contentFolder)) items.push(...parsePlanned(await f.text()));
+    else if (p[n - 2] === CONFIG.nonContentFolder && p[n - 1].endsWith(".md")) addTasks(await f.text());
+  }
+  items.forEach(i => { if (pk[i.id]) i.package = pk[i.id]; });
+  if (!items.length) return $("startNote").textContent = lookedFor();
+  done(" This browser can only show the calendar. To move things, open this page in Chrome or Edge.");
+}
+
+function done(extra = "") {
+  items.sort((a, b) => (a.date + (a.time || "")).localeCompare(b.date + (b.time || "")));
+  const pieces = items.filter(i => !i.planned && !i.task);
+  const risky = pieces.filter(p => atRisk(p, today())).length;
+  const planned = items.filter(i => i.planned).length;
+  say(`${pieces.length} pieces, ${planned ? planned + " planned ideas, " : ""}${risky} at risk.` +
+      (pieces.length ? " Click a card for its details. Drag it to another day to change its date." : "") + extra);
+  if (!placed) { placed = true; cursor = new Date(openingDay(items.filter(i => i.date && !i.task).map(i => i.date), today()) + "T00:00:00"); }
+  show(true);
+  render();
+}
+
+function show(app) { $("app").hidden = !app; $("start").hidden = app; }
+
+// small helper: make an element with a class and text (text is never read as HTML)
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const colourOf = name => CONFIG.platformColours[name] || "#999";
+const TONES = ["#ececea", "#fdf0d5", "#dfeafc", "#dcf3e3"]; // status chip tint for stage 1, 2, 3, 4 (neutral; brand colour stays for buttons)
+const toneOf = status => TONES[CONFIG.stageFolders.findIndex(s => s.toLowerCase() === status)] || TONES[0];
+const nice = d => new Date(d + "T00:00:00").toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
+
+// One card. Clicking it opens the details pop-up; hovering shows a short preview; dragging moves it.
+function card(p) {
+  const c = el("div", "card");
+  c.tabIndex = 0;
+  c.addEventListener("click", () => openDetails(p));
+  c.addEventListener("keydown", e => { if (e.key === "Enter") openDetails(p); });
+  if (p.task) {
+    c.className = "card task";
+    c.append(el("div", "t", p.title), el("div", "meta", ["Other task", p.who].filter(Boolean).join(" · ")));
+    return c;
+  }
+  const risk = atRisk(p, today());
+  c.className = "card" + (risk ? " risk" : "") + (p.planned ? " planned" : "");
+  c.style.setProperty("--c", colourOf(p.platforms[0]));
+  c.draggable = !!p.handle;
+  const open = p.tasks.filter(t => !t.done);
+  c.title = p.title + (risk ? "\nAT RISK: " + risk : "") + (open.length ? "\nStill to do: " + open.map(t => t.what).join(", ") : "") + "\nClick for details.";
+  const meta = el("div", "meta");
+  if (p.time) meta.append(el("span", "", p.time));
+  for (const name of p.platforms) { const s = el("span", "p", name), dot = el("i"); s.title = name; dot.style.setProperty("--c", colourOf(name)); s.prepend(dot); meta.append(s); }
+  const chips = el("div", "chips");
+  const chip = el("span", "chip", p.status || "no status");
+  chip.style.setProperty("--tone", toneOf(p.status));
+  chips.append(chip);
+  if (risk) chips.append(el("span", "chip risk", "At risk"));
+  c.append(el("div", "t", p.title), meta, chips);
+  c.addEventListener("dragstart", e => e.dataTransfer.setData("text/plain", p.id));
+  return c;
+}
+
+// The details pop-up: everything about one card. Esc, the x, or a click outside closes it.
+function openDetails(p) {
+  const d = $("details"), box = el("div", "in");
+  box.style.setProperty("--c", p.task ? "#9a9a96" : colourOf(p.platforms[0]));
+  const x = el("button", "x", "×");
+  x.title = "Close";
+  x.onclick = () => d.close();
+  box.append(x, el("h2", "", p.title));
+  box.append(el("div", "when", p.date ? nice(p.date) + (p.time ? " · " + p.time : "") : "No date yet"));
+  if (p.task) {
+    box.append(el("p", "", `Other task${p.who ? " for " + p.who : ""}, from the ${CONFIG.nonContentFolder} folder.`));
+  } else {
+    const plat = el("div", "dlg-plat");
+    for (const name of p.platforms) { const s = el("span", "", name), dot = el("i"); dot.style.setProperty("--c", colourOf(name)); s.prepend(dot); plat.append(s); }
+    const chips = el("div", "chips"), chip = el("span", "chip", p.status || "no status");
+    chip.style.setProperty("--tone", toneOf(p.status));
+    chips.append(chip);
+    if (p.owner) chips.append(el("span", "chip", "Owner: " + p.owner));
+    box.append(plat, chips);
+    const risk = atRisk(p, today());
+    if (risk) box.append(el("div", "why", "At risk: " + risk));
+    if (p.tasks.length) {
+      box.append(el("h4", "", `Tasks (${p.tasks.filter(t => t.done).length} of ${p.tasks.length} done)`));
+      const ul = el("ul");
+      for (const t of p.tasks) {
+        const late = !t.done && t.due && t.due < today();
+        const li = el("li", t.done ? "done" : late ? "late" : "");
+        li.append(el("span", "", t.done ? "✓" : "○"), el("span", "what", t.what), el("span", "who", [t.who, t.due ? new Date(t.due + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short" }) : ""].filter(Boolean).join(" · ")));
+        ul.append(li);
+      }
+      box.append(ul);
+    }
+    if ((p.package || []).length) {
+      box.append(el("h4", "", "Package"));
+      const ul = el("ul");
+      for (const f of p.package) ul.append(el("li", "", f.name + ": " + f.first));
+      box.append(ul);
+    }
+    // the path may wrap only after a "/", never inside a name like task-details.md
+    const code = el("code"), path = p.planned ? `${CONFIG.plannedFile} → ${p.link}` : `${CONFIG.contentFolder}/${p.id}/${CONFIG.detailsFile}`;
+    path.split("/").forEach((part, i, all) => { code.append(el("span", "", part + (i < all.length - 1 ? "/" : ""))); code.append(document.createElement("wbr")); });
+    box.append(el("h4", "", p.planned ? "Idea file" : "Folder"), code);
+  }
+  d.replaceChildren(box);
+  d.showModal();
+}
+$("details").addEventListener("click", e => { if (e.target === $("details")) $("details").close(); }); // click outside the box closes it
+
+const visible = p => p.task || !p.platforms.length || p.platforms.some(x => !hidden.has(x));
+
+// VIEWS: every view is registered here, in one place. To add a view (say "timeline"):
+//   1. add one entry below: name: { label: "Timeline", step: n => (move cursor n steps), draw: list => (fill #grid, return the title text) }
+//   2. write its draw function like drawDays(). list = the cards to show (use card(p), p.date, p.title). card(p) already drags and opens the pop-up on click. Do not touch anything else.
+const VIEWS = {
+  week:  { label: "Week",  step: n => cursor.setDate(cursor.getDate() + 7 * n),   draw: list => drawDays(list, 7) },
+  month: { label: "Month", step: n => cursor.setMonth(cursor.getMonth() + n, 1), draw: list => drawDays(list, 42) },
+};
+
+function drawDays(shownItems, days) {
+  const start = new Date(cursor);
+  if (view === "month") start.setDate(1);
+  start.setDate(start.getDate() - ((start.getDay() - CONFIG.weekStartsOn + 7) % 7));
+  const grid = $("grid");
+  for (let i = 0; i < 7; i++) {
+    const h = document.createElement("div");
+    h.className = "head";
+    h.textContent = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][(i + CONFIG.weekStartsOn) % 7];
+    grid.append(h);
+  }
+  const d = new Date(start);
+  let shown = 0;
+  for (let i = 0; i < days; i++, d.setDate(d.getDate() + 1)) {
+    const key = ymd(d);
+    const cell = document.createElement("div");
+    cell.className = "day" + (view === "week" ? " week" : "") + (key === today() ? " today" : "") + (view === "month" && d.getMonth() !== cursor.getMonth() ? " other" : "");
+    cell.dataset.day = key;
+    cell.innerHTML = `<div class="date"><span class="wd">${d.toLocaleString("en", { weekday: "short" })}</span><b>${d.getDate()}</b>${view === "week" || d.getDate() === 1 ? d.toLocaleString("en", { month: "short" }) : ""}</div>`;
+    for (const p of shownItems.filter(p => p.date === key)) { cell.append(card(p)); shown++; }
+    dropZone(cell);
+    grid.append(cell);
+  }
+  const last = new Date(start); last.setDate(last.getDate() + 6);
+  const dm = x => x.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  let range = view === "week" ? `${dm(start)} – ${dm(last)} ${last.getFullYear()}` : cursor.toLocaleString("en", { month: "long", year: "numeric" });
+  if (items.length && !shown) {
+    const next = shownItems.find(p => p.date >= ymd(start));
+    range += next ? `  (nothing here - next is on ${next.date})` : "  (nothing here)";
+  }
+  return range;
+}
+
+function render() {
+  const shownItems = items.filter(visible);
+  const grid = $("grid");
+  grid.innerHTML = "";
+  grid.removeAttribute("style");
+  grid.dataset.view = view; // lets the small-window CSS treat Week and Month differently
+  $("range").textContent = VIEWS[view].draw(shownItems);
+  $("views").innerHTML = "";
+  for (const [name, v] of Object.entries(VIEWS)) {
+    const b = document.createElement("button");
+    b.textContent = v.label;
+    b.className = name === view ? "on" : "";
+    b.onclick = () => { view = name; render(); };
+    $("views").append(b);
+  }
+  const list = document.querySelector("#nodate .list");
+  list.innerHTML = "";
+  shownItems.filter(p => !p.date).forEach(p => list.append(card(p)));
+  // platform filters: every platform in CONFIG or in your files gets a button; click to hide or show it
+  const names = [...new Set([...Object.keys(CONFIG.platformColours), ...items.flatMap(p => p.platforms)])];
+  $("filters").innerHTML = "Show: ";
+  for (const name of names) {
+    const b = document.createElement("button");
+    b.style.setProperty("--c", CONFIG.platformColours[name] || "#999");
+    b.textContent = name;
+    b.className = hidden.has(name) ? "off" : "";
+    b.onclick = () => { hidden.has(name) ? hidden.delete(name) : hidden.add(name); render(); };
+    $("filters").append(b);
+  }
+}
+
+function dropZone(cell) {
+  cell.addEventListener("dragover", e => { e.preventDefault(); cell.classList.add("over"); });
+  cell.addEventListener("dragleave", () => cell.classList.remove("over"));
+  cell.addEventListener("drop", async e => {
+    e.preventDefault();
+    cell.classList.remove("over");
+    const p = items.find(p => p.id === e.dataTransfer.getData("text/plain"));
+    const day = cell.dataset.day;
+    if (!p || !p.handle || p.date === day) return;
+    try {
+      const fresh = await readText(p.handle); // read again now, in case your AI changed the file
+      await writeText(p.handle, p.planned ? setPlannedDate(fresh, p.title, day) : setPublishDate(fresh, day));
+      say(`Moved "${p.title}" to ${day}. Saved in ${p.planned ? CONFIG.plannedFile : p.id + "/" + CONFIG.detailsFile}.`);
+      p.date = day;
+      render();
+    } catch (err) { say("Could not save the new date: " + err.message); }
+  });
+}
+
+async function pick() {
+  placed = false;
+  if (!window.showDirectoryPicker) return $("picker").click();
+  try { rootHandle = await window.showDirectoryPicker({ mode: "readwrite" }); db("put", rootHandle); await readWithApi(); }
+  catch (err) { if (err.name !== "AbortError") { show(false); $("startNote").textContent = "Could not open the folder: " + err.message; } }
+}
+
+// brand from CONFIG
+document.title = CONFIG.brand.name;
+document.documentElement.style.setProperty("--brand", CONFIG.brand.colour);
+document.querySelectorAll(".brand").forEach(h => {
+  if (CONFIG.brand.logo) { const img = document.createElement("img"); img.src = CONFIG.brand.logo; img.alt = ""; img.onerror = () => img.remove(); h.append(img); }
+  h.append(CONFIG.brand.name);
+});
+
+$("open").onclick = pick;
+$("change").onclick = pick;
+$("again").onclick = async () => { if (await rootHandle.requestPermission({ mode: "readwrite" }) === "granted") readWithApi(); };
+$("reload").onclick = () => rootHandle ? readWithApi() : $("picker").click();
+$("picker").onchange = e => readWithInput([...e.target.files]);
+$("prev").onclick = () => { VIEWS[view].step(-1); render(); };
+$("next").onclick = () => { VIEWS[view].step(1); render(); };
+$("todayBtn").onclick = () => { cursor = now(); render(); };
+
+// On open: if this browser remembers your folder, open it or offer it in one click. (A page can't open a folder by itself.)
+(async () => {
+  if (!window.showDirectoryPicker) return $("startNote").textContent = "This browser can only show the calendar. To move things, use Chrome or Edge.";
+  const saved = await db("get");
+  if (!saved) return;
+  rootHandle = saved;
+  if (await saved.queryPermission({ mode: "readwrite" }) === "granted") return readWithApi();
+  $("again").hidden = false;
+  $("again").textContent = `Open "${saved.name}" again`;
+})();
+</script>
+<script>
+// DEMO ONLY (python dev/make_demo.py): Rohit's made-up folder, built in. Your own copy reads your folder instead.
+const DEMO_FILES = {
+"sample-rohit/content-production/idea/board-sample-paper-walkthrough/task-details.md": "---\ntitle: Sample paper walkthrough: 2026 board paper, har sawaal\npublish: \nplatforms: YouTube\nstatus: idea\nowner: Rohit\n---\n\n# Sample paper walkthrough: 2026 board paper, har sawaal\n\nLong video: solve a full 80-mark sample paper, question by question, with marking tips.\n\n## Tasks\n\n- [ ] Plan it | Rohit | no date\n",
+"sample-rohit/content-production/idea/circles-tangent-chudi/task-details.md": "---\ntitle: Circles: tangent samjho chudi se\npublish: \nplatforms: YouTube\nstatus: idea\nowner: Rohit\n---\n\n# Circles: tangent samjho chudi se\n\nExample is a chudi (bangle) touching a line. Date not decided.\n\n## Tasks\n\n- [ ] Pick the board questions | Rohit | no date\n",
+"sample-rohit/content-production/idea/formula-pdf-for-whatsapp-channel/task-details.md": "---\ntitle: Pre-board formula PDF\npublish: 2026-12-29 18:00\nplatforms: WhatsApp channel\nstatus: idea\nowner: Rohit\n---\n\n# Pre-board formula PDF\n\nAll Class 10 formulas on one PDF for the WhatsApp channel, before pre-boards.\n\n## Tasks\n\n- [ ] Plan it | Rohit | no date\n",
+"sample-rohit/content-production/idea/hcf-lcm-trick-short/task-details.md": "---\ntitle: HCF aur LCM: ek trick, 30 second\npublish: \nplatforms: YouTube Shorts, Instagram\nstatus: idea\nowner: Rohit\n---\n\n# HCF aur LCM: ek trick, 30 second\n\nShort: prime factor tree on the board, then HCF and LCM from the same tree.\n\n## Tasks\n\n- [ ] Plan it | Rohit | no date\n",
+"sample-rohit/content-production/idea/pre-board-revision-ch1-to-4/task-details.md": "---\ntitle: Pre-board revision: chapter 1 se 4, ek video mein\npublish: \nplatforms: YouTube, WhatsApp channel\nstatus: idea\nowner: Rohit\n---\n\n# Pre-board revision: chapter 1 se 4, ek video mein\n\nOne long revision video for pre-board week: real numbers, polynomials, linear equations, quadratics. One board question from each.\n\n## Tasks\n\n- [ ] Plan it | Rohit | no date\n",
+"sample-rohit/content-production/idea/probability-one-shot/task-details.md": "---\ntitle: Probability one shot: coins, dice, cards\npublish: 2027-01-03 18:00\nplatforms: YouTube\nstatus: idea\nowner: Rohit\n---\n\n# Probability one shot: coins, dice, cards\n\nWhole probability chapter in one video. Needs a plan.\n\n## Tasks\n\n- [ ] Plan it | Rohit | no date\n",
+"sample-rohit/content-production/idea/revision-plan-linkedin/task-details.md": "---\ntitle: How I plan revision for my tuition batch\npublish: \nplatforms: LinkedIn\nstatus: idea\nowner: Rohit\n---\n\n# How I plan revision for my tuition batch\n\nLinkedIn post: the one-page revision plan I give my Class 10 batch before boards.\n\n## Tasks\n\n- [ ] Plan it | Rohit | no date\n",
+"sample-rohit/content-production/idea/statistics-board-questions-february/task-details.md": "---\ntitle: Statistics board questions\npublish: \nplatforms: YouTube\nstatus: idea\nowner: Rohit\n---\n\n# Statistics board questions\n\nStatistics board questions, for February when kids revise it.\n\n## Tasks\n\n- [ ] Plan it | Rohit | no date\n",
+"sample-rohit/content-production/idea/ten-common-mistakes-in-boards/task-details.md": "---\ntitle: Board mein sabse zyada hone wali 10 galtiyan\npublish: \nplatforms: YouTube\nstatus: idea\nowner: Rohit\n---\n\n# Board mein sabse zyada hone wali 10 galtiyan\n\nLong video: the ten mistakes I see every year in Class 10 maths answers, each with a fix.\n\n## Tasks\n\n- [ ] Plan it | Rohit | no date\n",
+"sample-rohit/content-production/idea/trigonometry-one-shot/task-details.md": "---\ntitle: Trigonometry one shot: sin, cos, tan aur heights-distances\npublish: \nplatforms: YouTube\nstatus: idea\nowner: Rohit\n---\n\n# Trigonometry one shot: sin, cos, tan aur heights-distances\n\nWhole trigonometry chapter in one long video, with heights and distances at the end. Needs a plan.\n\n## Tasks\n\n- [ ] Plan it | Rohit | no date\n",
+"sample-rohit/content-production/idea/why-sin-30-is-half-short/task-details.md": "---\ntitle: Sin 30 half kyun hota hai?\npublish: 2026-12-31 18:00\nplatforms: YouTube Shorts, Instagram\nstatus: idea\nowner: Rohit\n---\n\n# Sin 30 half kyun hota hai?\n\nShort: cut an equilateral triangle in half to show why sin 30 is 1/2.\n\n## Tasks\n\n- [ ] Plan it | Rohit | no date\n",
+"sample-rohit/content-production/in-progress/board-exam-mindset-linkedin/task-details.md": "---\ntitle: What I tell my students before board exams\npublish: 2026-12-22 09:00\nplatforms: LinkedIn\nstatus: scripting\nowner: Rohit\n---\n\n# What I tell my students before board exams\n\nLinkedIn post made from the board exam mindset video.\n\n## Tasks\n\n- [ ] Write the post from the mindset video | Rohit | 2026-12-20\n",
+"sample-rohit/content-production/in-progress/heights-and-distances/task-details.md": "---\ntitle: Heights and distances: poora chapter\npublish: 2026-12-19 18:00\nplatforms: YouTube, WhatsApp channel\nstatus: scripting\nowner: Rohit\n---\n\n# Heights and distances: poora chapter\n\nExamples are ready. Gaurav needs 2 days to edit.\n\n## Tasks\n\n- [ ] Script | Rohit | 2026-12-14\n- [ ] Record | Rohit | 2026-12-15\n- [ ] Edit | Gaurav | 2026-12-17\n- [ ] Thumbnail | Rohit | 2026-12-18\n- [ ] Notes PDF on the WhatsApp channel | Rohit | after publish\n",
+"sample-rohit/content-production/in-progress/most-asked-board-questions/task-details.md": "---\ntitle: Board mein baar baar aane wale sawaal\npublish: 2026-12-26 18:00\nplatforms: YouTube, YouTube Shorts, Instagram\nstatus: shooting\nowner: Rohit\n---\n\n# Board mein baar baar aane wale sawaal\n\nGaurav is away 24 to 27 Dec, so the edit can only finish on 28 Dec. Move the video, or record earlier.\n\n## Tasks\n\n- [ ] Check the questions in old papers | Rohit | 2026-12-21\n- [ ] Record | Rohit | 2026-12-23\n- [ ] Edit | Gaurav | 2026-12-28\n- [ ] Thumbnail | Rohit | 2026-12-25\n",
+"sample-rohit/content-production/in-progress/prove-that-questions/task-details.md": "---\ntitle: Prove that ke sawaal, shuru kahan se karein?\npublish: 2026-12-17 18:00\nplatforms: YouTube\nstatus: editing\nowner: Rohit\n---\n\n# Prove that ke sawaal, shuru kahan se karein?\n\nEx 8.3 identities. Title and thumbnail text already decided.\n\n## Tasks\n\n- [x] Script | Rohit | 2026-12-10\n- [x] Record | Rohit | 2026-12-11\n- [ ] Edit | Gaurav | 2026-12-15\n- [ ] Thumbnail | Rohit | 2026-12-16\n",
+"sample-rohit/content-production/in-progress/trig-identities-short/task-details.md": "---\ntitle: Trigonometry identities: ye galti mat karna\npublish: 2026-12-18 18:00\nplatforms: YouTube Shorts, Instagram\nstatus: shooting\nowner: Rohit\n---\n\n# Trigonometry identities: ye galti mat karna\n\nIdentities trip kids up.\n\n## Tasks\n\n- [ ] Record | Rohit | 2026-12-15\n- [ ] Cut in CapCut | Rohit | 2026-12-16\n- [ ] Cover and caption | Rohit | 2026-12-17\n",
+"sample-rohit/content-production/published/word-to-equation-short/package/description.md": "One table, one sentence, one equation.\n",
+"sample-rohit/content-production/published/word-to-equation-short/package/tags.md": "maths shorts, class 10, equation\n",
+"sample-rohit/content-production/published/word-to-equation-short/package/title.md": "Word ko equation mein badlo\n",
+"sample-rohit/content-production/published/word-to-equation-short/task-details.md": "---\ntitle: Word ko equation mein badlo: ek table\npublish: 2026-12-11 18:00\nplatforms: YouTube Shorts, Instagram\nstatus: posted\nowner: Rohit\n---\n\n# Word ko equation mein badlo: ek table\n\nTable on screen in the first 2 seconds. Same Short on YouTube Shorts and Instagram.\n\n## Tasks\n\n- [x] Script | Rohit | 2026-12-08\n- [x] Record | Rohit | 2026-12-08\n- [x] Cut in CapCut | Rohit | 2026-12-09\n- [x] Cover, title, caption, WhatsApp channel message | Rohit | 2026-12-10\n- [x] Post | Rohit | 2026-12-11\n",
+"sample-rohit/content-production/ready-to-publish/ch3-word-problems/package/description.md": "Kids freeze at forming the equation. In this video we turn 6 sentences into equations, step by step.\n",
+"sample-rohit/content-production/ready-to-publish/ch3-word-problems/package/tags.md": "class 10 maths, word problems, linear equations, board exam\n",
+"sample-rohit/content-production/ready-to-publish/ch3-word-problems/package/title.md": "Chapter 3 word problems: sentence se equation, 5 minute mein\n",
+"sample-rohit/content-production/ready-to-publish/ch3-word-problems/task-details.md": "---\ntitle: Chapter 3 word problems: sentence se equation\npublish: 2026-12-15 18:00\nplatforms: YouTube, WhatsApp channel\nstatus: ready\nowner: Rohit\n---\n\n# Chapter 3 word problems: sentence se equation\n\nKids freeze at forming the equation. Before pre-boards.\n\n## Tasks\n\n- [x] Notebook plan | Rohit | 2026-12-06\n- [x] Record | Rohit | 2026-12-08\n- [x] Edit | Gaurav | 2026-12-11\n- [ ] Title | Rohit | 2026-12-13\n- [ ] Thumbnail | Rohit | 2026-12-14\n- [ ] Notes PDF on the WhatsApp channel | Rohit | after publish\n- [ ] Cut 3 Shorts from it | Rohit | after publish\n",
+"sample-rohit/non-content/tasks.md": "# Other tasks\n\nTasks that don't belong to any content piece: tuition, the coaching centre, emails, things to buy.\n\n- [ ] Practice test for tuition kids | Rohit | 2026-12-14\n- [ ] Trigonometry notes for the coaching centre (waiting for their reply on topics) | Rohit | 2026-12-16\n- [ ] Buy a new ring light | Rohit | no date\n- [x] Save package preview as a template | Rohit | 2026-12-12\n"
+};
+$("open").hidden = $("change").hidden = $("reload").hidden = true;
+readWithInput(Object.entries(DEMO_FILES).map(([path, text]) => ({ webkitRelativePath: path, text: async () => text })))
+  .then(() => say($("msg").textContent.replace(/ Drag it to another day.*$/, "") +
+    " This is a demo with a made-up creator's posts, so dragging a card saves nothing here. In your own copy, dragging a card changes its date in the piece's file."));
+</script>
+</body>
+</html>

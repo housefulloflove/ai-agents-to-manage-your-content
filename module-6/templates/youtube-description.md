@@ -22,7 +22,7 @@ Sample template from the course "Use AI and Agents to Manage Your Content". [Squ
   > How you want your descriptions to sound: the language and the tone, in a few words.
 - Never: [what you never want, for example "all caps, emojis, anything not in the script"].
   > What you never want in a description. Think of past descriptions you did not like, and say why.
-- **Length:** 120 to 250 words. YouTube allows 5,000 characters, but people read only the top.
+- **Length:** 80 to 250 words. YouTube allows 5,000 characters, but people read only the top.
 - Fixed text: copy it exactly, never reword. Blanks: fill from the script.
 
 ## The description, part by part
@@ -49,7 +49,7 @@ Remember: {{remember_line}}
 {{extra_links}}
 > Only links I gave for this video: a product, a sponsor, a playlist. If there are none, delete this line. Never make one up.
 
-#{{topic_hashtags}}
+{{topic_hashtags}}
 > 3 or 4 hashtags in all, lowercase, no spaces. Example: #dal #quickrecipes #weeknightdinner
 
 About me
@@ -85,6 +85,9 @@ Get my weekly 15-minute meal plan, free:
 What is your go-to weeknight dinner? Tell me in the comments.
 
 #dal #quickrecipes #weeknightdinner
+
+About me
+I cook quick home food for busy weekdays. A new recipe every Friday.
 ```
 
 ## Feedback

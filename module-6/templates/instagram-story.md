@@ -48,7 +48,7 @@ Poll sticker (optional, bottom): {{poll_question}} | {{poll_options}}
 A cooking video, "15-minute dal for busy weeknights":
 
 ```
-Background: thumbnail.png, whole, in the middle of a [your colour] background
+Background: thumbnail.png, whole, in the middle of a dark green background
 Line 1 (above the thumbnail): No time to cook tonight?
 Line 2 (below the thumbnail): Red masoor, no soaking, 12 minutes
 Link sticker (below line 2): Watch the video -> [video link, added when it is up]
