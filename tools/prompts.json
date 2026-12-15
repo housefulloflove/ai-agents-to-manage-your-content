@@ -70,14 +70,5 @@
   "text": "Run an audit of how we have worked together since the last audit. If there was no audit yet, look at the last month.\n\nRead our old chats, the transcripts, the session notes, my feedback files, the task files, and the changelog or the Git history. Look at every task we did: how much work it took, and how many rounds of feedback I had to give.\n\nLook for patterns, not one rule for every comment. Where do I give the same feedback again and again? Which things did you already have in the folder, but still missed? Where did we get stuck, redo work or miss a date? Is anything in the folder messy, spread over many files, or hard to find? Look at our content too: what we made, and what happened with it.\n\nKeep your notes in a file in an audits folder, named with today's date. Don't change anything else yet.\n\nThen bring me:\n1. What you found.\n2. What we could change: new rules, new or merged files, changes to how we work. For each one, why, and what we expect.\n3. All ideas in one list, easiest and most useful first.\n\nDiscuss them with me. After I pick, make the changes, add each one to the decision log, and update index.md.",
   "note": "Use the strongest model you have, and give it time: this needs careful thinking.",
   "source": "audit"
- },
- {
-  "module": 6,
-  "lecture": null,
-  "name": "title-helper",
-  "title": "Make the title helper",
-  "text": "Make a helper agent for my titles. Save it as .codex/agents/title-writer.toml in this folder, with this text:\n\nname = \"title-writer\"\ndescription = \"Writes the five YouTube title options for a video. Use it for the titles step of the packaging recipe.\"\nmodel = \"gpt-6.1-terra\"\nmodel_reasoning_effort = \"medium\"\ndeveloper_instructions = \"\"\"\nYou write YouTube title options for my videos.\n1. Read templates/youtube-title.md in full, including its Feedback section, and follow it exactly. Feedback wins over everything else in it.\n2. Read the script the caller names, all of it.\n3. Return only the five numbered options in the template's format, each with its character count.\nDo not write or change any file. The caller saves your list.\n\"\"\"\n\nThen add this line at the end of the titles step in my packaging recipe: \"For the titles, spawn the title-writer agent, wait for it, and put its list in the titles file.\"",
-  "note": "For ChatGPT Plus only. Afterwards, open the folder in the ChatGPT app (Codex mode) and say yes when it asks to trust the folder.",
-  "source": "helper_make"
  }
 ]
