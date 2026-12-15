@@ -67,7 +67,7 @@
   "lecture": 3,
   "name": "calendar-setup",
   "title": "Set up your content calendar",
-  "text": "Check calendar.html and README.md in this folder (README.md has the set-up prompts), and set up my content calendar system and my content production system. Ask me questions in case you need me to make important decisions, and then set this up for me with my brand, with my relevant use case.",
+  "text": "Check this file and the prompt with it and set up my content calendar system and my content production system.\n\nAsk me questions in case you need me to make important decisions and then set this up for me with my brand, with my relevant use case.",
   "note": "First download [calendar.html and README.md](../../calendar/), and put both in your main content folder.",
   "source": "cal_setup"
  },
