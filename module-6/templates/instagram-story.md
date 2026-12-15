@@ -6,7 +6,7 @@ read-when: "Writing an Instagram story for a new video"
 
 # Instagram story
 
-Sample template from the course "Use AI and Agents to Manage Your Content". [Square brackets]: fill these once with your own details. {{Curly brackets}}: your AI fills these for every video.
+Sample template from the course "Use AI and Agents to Manage Your Content". [Square brackets]: fill these once with your own details. {{Curly brackets}}: your AI fills these for every video. The line under each one, starting with `>`, is a note: what goes there and how to fill it, with a small example. Read the notes, but never copy them into the finished text. When a [square bracket] is filled, delete the note under it.
 
 **Purpose:** one story on the day a long video goes up, with a link sticker to the video. I make it in the Instagram app in a minute, so write exactly what goes where.
 
@@ -19,29 +19,29 @@ Sample template from the course "Use AI and Agents to Manage Your Content". [Squ
   - Weak: `Line 2: Some useful tips`
   - Strong: `Line 2: Red masoor, no soaking, 12 minutes`
 - Text style: [your colours, for example "white text on a dark green box"].
+  > The text colour and the box colour you use on every story, so your stories look alike. Copy them from a story you posted before.
 
 ## The story, part by part
 
 ```
 Background: thumbnail.png, whole, in the middle of a [your colour] background
+> One plain colour from your brand, the same on every story. Example: dark green
 Line 1 (above the thumbnail): {{story_line_1}}
+> The viewer's worry or question before watching, 3 to 6 words, from the script's opening. Example: No time to cook tonight?
 Line 2 (below the thumbnail): {{story_line_2}}
+> One concrete thing the video gives, up to 8 words. Use different words from line 1 and from the thumbnail. Example: Red masoor, no soaking, 12 minutes
 Link sticker (below line 2): Watch the video -> [video link, added when it is up]
+> Leave it as it is. You paste the video's link here once the video is up.
 Poll sticker (optional, bottom): {{poll_question}} | {{poll_options}}
+> {{poll_question}}: optional. A question about the viewer's own life that they can answer in one tap, up to 6 words. If nothing fits, delete the poll line. Example: Do you soak dal?
+> {{poll_options}}: two short, honest options, 1 to 3 words each, written as Option A / Option B. Example: Always / Never
 ```
-
-| Blank | How to fill it |
-|---|---|
-| `{{story_line_1}}` | The viewer's worry or question before watching, 3 to 6 words, from the script's opening. |
-| `{{story_line_2}}` | One concrete thing the video gives, up to 8 words. Different words from line 1 and from the thumbnail. |
-| `{{poll_question}}` | Optional. A question someone can answer in one tap about their own life, up to 6 words. If nothing fits, delete the poll line. |
-| `{{poll_options}}` | Two short, honest options, 1 to 3 words each: `Option A / Option B`. |
 
 ## Checklist before you save
 
 - [ ] The thumbnail is whole, and no text sits on top of it.
 - [ ] Line 1 and line 2 say different things, and neither repeats the thumbnail.
-- [ ] No `{{` left.
+- [ ] No `{{` and no `>` notes left.
 
 ## Example
 

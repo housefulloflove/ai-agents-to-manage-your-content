@@ -6,16 +6,21 @@ read-when: "Writing title options for a YouTube video or Short"
 
 # YouTube title
 
-Sample template from the course "Use AI and Agents to Manage Your Content". [Square brackets]: fill these once with your own details. {{Curly brackets}}: your AI fills these for every video.
+Sample template from the course "Use AI and Agents to Manage Your Content". [Square brackets]: fill these once with your own details. {{Curly brackets}}: your AI fills these for every video. The line under each one, starting with `>`, is a note: what goes there and how to fill it, with a small example. Read the notes, but never copy them into the finished text. When a [square bracket] is filled, delete the note under it.
 
 **Purpose:** five title options for a video on [your channel name]. There is no fixed shape here: learn from my past titles, follow the guideline, and I pick one. Never decide the title yourself.
+> Your channel's name, exactly as it shows on YouTube.
 
 ## My past titles
 
 Titles I have used, with how they did. Add 5 to 15, good and bad, and say why.
 
 - [a title that did well]: [views or result]. [why you think it worked]
+  > [a title that did well]: copy it exactly as you posted it. Example: 10-minute poha for school mornings
+  > [views or result]: its views, or what happened after it went out. Example: 52,000 views, my best that month
+  > [why you think it worked]: your own guess, in one line. Example: It names the time and who it is for.
 - [a title that did badly]: [views or result]. [why you think it didn't]
+  > The same three parts, for a title that did badly. Example: Some breakfast ideas: 900 views. It says nothing about what you get.
 
 ## General guideline
 
@@ -23,10 +28,13 @@ Out of these examples and these guidelines, find a few titles that work for the 
 
 - **Read the script first**, and look at the final thumbnail, so the title does not just repeat the thumbnail's words.
 - **The test for every option:** would [who watches, for example "a working parent who cooks after office"] type these words into YouTube search?
+  > The kind of person who watches your videos most, in a few words. Picture one real viewer.
 - **Five different angles, not one idea five times.** Pick from: the viewer's own question; the topic with the words people search; one concrete thing from the script (a number, a step, an example); the line to remember.
 - **Length:** the main words in the first 40 characters (phones cut the rest). Under 70 characters is best; 100 is YouTube's limit.
 - [your language and style, for example "Simple English. A plain question is best."]
+  > How you want your titles to sound: the language and the tone, in a few words.
 - Never: [what you never want, for example "clickbait, all caps, promises the video does not keep"].
+  > What you never want in a title. Think of titles you did not like, and say why.
 
 ## How to send the five
 
@@ -34,16 +42,13 @@ Write each option like this, in `youtube-title-options.md` in the package, with 
 
 ```
 {{n}}. {{title}} ({{characters}})
+> {{n}}: the option's number, 1 to 5.
+> {{title}}: the title, following the guideline above. Example: Dal in 15 minutes? Here's how
+> {{characters}}: the title's length in characters, spaces included. Example: 30
    Angle: {{angle}}. Someone would search: "{{search_words}}"
+   > {{angle}}: which angle this option uses, in a few words. No two options share an angle. Example: the viewer's question
+   > {{search_words}}: the 2 to 5 words a viewer would type that this title matches, in lowercase. Example: dal in 15 minutes
 ```
-
-| Blank | How to fill it |
-|---|---|
-| `{{n}}` | 1 to 5. |
-| `{{title}}` | The title, following the guideline above. |
-| `{{characters}}` | Its length in characters, spaces included. |
-| `{{angle}}` | Which angle it uses, in a few words. No two options share an angle. |
-| `{{search_words}}` | The 2 to 5 words a viewer would type that this title matches, in lowercase. |
 
 In the chat, send only the five titles, numbered, and ask which one. When I pick, write it at the top as `Picked: [the title]`.
 
