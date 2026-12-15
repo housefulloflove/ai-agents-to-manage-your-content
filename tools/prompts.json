@@ -59,8 +59,17 @@
   "name": "fill-templates",
   "title": "Fill in the sample templates",
   "text": "Read every file in the templates folder. Fill the blanks in square brackets with my details from this folder, and ask me for anything you can't find. Then add the templates to the platform file and the packaging recipe, and link them from index.md.",
-  "note": "First download the sample templates from this site, and put the templates folder in your content folder.",
+  "note": "First download [the sample templates](../../templates/), and put the templates folder in your content folder.",
   "source": "tpl_adapt"
+ },
+ {
+  "module": 6,
+  "lecture": 2,
+  "name": "packaging-setup",
+  "title": "Set up your packaging system",
+  "text": "I want to set up a packaging system for my content. Packaging is everything a post needs after it is made and before it goes out: titles, descriptions, captions, messages and posts for each platform.\n\nHere is how I want it to work. Make a templates folder, with one template file for each asset I make, like my YouTube description, my Instagram caption or my WhatsApp channel message. Every template has the approach, the structure with blanks to fill, a few real examples, and a Feedback section where you save my corrections. Under each blank, add a short note saying what it is and how to fill it. Don't write the templates on your own: interview me for each one, one at a time.\n\nThen make a platform file that says which platform gets which assets, and which template makes each one.\n\nThen make a packaging recipes folder, with one recipe for each kind of content I post, like a long YouTube video. The recipe lists the templates it uses, the steps in order, where to find the script and the thumbnail, and which folder the finished package goes in. Also write in it where the package moves when I say \"this post has been published\".\n\nLink all of this from index.md: anytime I ask you for a packaging task, go into packaging recipes, find the relevant recipe from within there and use it to make a ready to publish package.\n\nAsk me questions before you start. Start with one platform and two templates. We will add more later.",
+  "note": "Try this in your own words first: tell your AI how your packaging works and build the templates together. Use this prompt if you get stuck or want the exact one.",
+  "source": "pack_setup"
  },
  {
   "module": 6,
@@ -68,7 +77,7 @@
   "name": "calendar-setup",
   "title": "Set up your content calendar",
   "text": "Check calendar.html and README.md in this folder (README.md has the set-up prompts), and set up my content calendar system and my content production system. Ask me questions in case you need me to make important decisions, and then set this up for me with my brand, with my relevant use case.",
-  "note": "First download calendar.html and README.md from this site, and put both in your main content folder.",
+  "note": "First download [calendar.html and README.md](../../calendar/), and put both in your main content folder.",
   "source": "cal_setup"
  },
  {
@@ -79,5 +88,13 @@
   "text": "Run an audit of how we have worked together since the last audit. If there was no audit yet, look at the last month.\n\nRead our old chats, the transcripts, the session notes, my feedback files, the task files, and the changelog or the Git history. Look at every task we did: how much work it took, and how many rounds of feedback I had to give.\n\nLook for patterns, not one rule for every comment. Where do I give the same feedback again and again? Which things did you already have in the folder, but still missed? Where did we get stuck, redo work or miss a date? Is anything in the folder messy, spread over many files, or hard to find? Look at our content too: what we made, and what happened with it.\n\nKeep your notes in a file in an audits folder, named with today's date. Don't change anything else yet.\n\nThen bring me:\n1. What you found.\n2. What we could change: new rules, new or merged files, changes to how we work. For each one, why, and what we expect.\n3. All ideas in one list, easiest and most useful first.\n\nDiscuss them with me. After I pick, make the changes, add each one to the decision log, and update index.md.",
   "note": "Use the strongest model you have, and give it time: this needs careful thinking.",
   "source": "audit"
+ },
+ {
+  "module": 6,
+  "name": "title-helper",
+  "title": "Make the title helper (ChatGPT Plus)",
+  "text": "Make a helper agent for my titles. Save it as .codex/agents/title-writer.toml in this folder, with this text:\n\nname = \"title-writer\"\ndescription = \"Writes the five YouTube title options for a video. Use it for the titles step of the packaging recipe.\"\nmodel = \"gpt-6.1-terra\"\nmodel_reasoning_effort = \"medium\"\ndeveloper_instructions = \"\"\"\nYou write YouTube title options for my videos.\n1. Read templates/youtube-title.md in full, including its Feedback section, and follow it exactly. Feedback wins over everything else in it.\n2. Read the script the caller names, all of it.\n3. Return only the five numbered options in the template's format, each with its character count.\nDo not write or change any file. The caller saves your list.\n\"\"\"\n\nThen add this line at the end of the titles step in my packaging recipe: \"For the titles, spawn the title-writer agent, wait for it, and put its list in the titles file.\"",
+  "note": "An extra for ChatGPT Plus. Afterwards, open the folder in the ChatGPT app (Codex mode) and say yes when it asks to trust the folder.",
+  "source": "helper_make"
  }
 ]
