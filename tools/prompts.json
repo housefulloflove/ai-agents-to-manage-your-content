@@ -1,14 +1,5 @@
 [
  {
-  "module": 2,
-  "lecture": 3,
-  "name": "start-interview",
-  "title": "Start the interview",
-  "text": "Read interview.md from the folder and start the interview",
-  "note": "First download [interview.md and AGENTS.md](../../../) and put both in a new, empty folder. That folder becomes your content folder. Next time, type the same line: it carries on where you stopped.",
-  "source": "start"
- },
- {
   "module": 4,
   "lecture": 1,
   "name": "brand-interview",
