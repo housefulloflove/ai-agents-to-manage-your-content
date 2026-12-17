@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>What to ask from your phone, and a walk from idea to script</title><link rel="stylesheet" href="../../../site.css">
+<style>
+main h2{margin-top:2.2rem} main h3{margin:1.6rem 0 .4rem}
+.prompt{background:#2a2a2a;color:#fff;border-radius:14px;padding:1rem 1.1rem;margin:.8rem 0 .4rem;font:.95rem/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+button.copy{cursor:pointer;margin-bottom:.6rem}
+.tipbox{background:#fff6d6;border-left:5px solid #f4b400;padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+.card{margin:1rem 0} .bub{background:#eef2fb;border-radius:10px;padding:.6rem .9rem;margin:.5rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #ddd;padding:.5rem .6rem;vertical-align:top;text-align:left}
+dl>div{border-top:1px solid #ddd;padding:.5rem 0} dt{font-weight:700} dd{margin:0}
+.src a{word-break:break-all;font-size:.9rem} main pre{white-space:pre-wrap;overflow-wrap:anywhere} .ftitle,.fo{font-weight:700} pre.file{background:#f6f6f6;border-radius:10px;padding:1rem;white-space:pre-wrap}
+</style></head><body>
+<header class="site-head"><div class="wrap narrow"><a href="../../../">Use AI and Agents to Manage Your Content</a></div></header>
+<main class="wrap narrow">
+<p class="eyebrow">Module 7, Lecture 3</p>
+<h1>What to ask from your phone, and a walk from idea to script</h1>
+<p>Ask from your phone the way you would on your laptop. These are Naman's asks from the video, a way to share what your AI makes, and one walk from an idea to a merged script. Change the parts in [brackets] to your own.</p>
+<h2>Make something in your style</h2>
+<p>This works with every way in the PDF: Claude's Code tab, Codex in the cloud, a GitHub connector, your Google Drive backup or a zip.</p>
+<pre class="prompt" data-p="demo_poster">Make me the next [morning journaling poster] for [my community]. Check previous references for how we've done it, and [invent a journaling prompt yourself] based on what we have used before.</pre><button type="button" class="btn copy">Copy prompt</button>
+<p>[morning journaling poster]: what you post. [my community]: who it's for. [invent a journaling prompt yourself]: the new part. Then, in the same chat:</p>
+<pre class="prompt" data-p="demo_story">Make the same poster, but for an Instagram story layout.</pre><button type="button" class="btn copy">Copy prompt</button>
+<h2>Change your folder</h2>
+<p>With Claude's Code tab or Codex in the cloud, or your Google Drive backup if your app can save to Drive:</p>
+<pre class="prompt" data-p="edit_intro">Edit the intro of my script [for the budget-cooking reel]. Start with: ["I fed my family for a week on ₹1,500."] Save it in the script file and add a line to CHANGELOG.md.</pre><button type="button" class="btn copy">Copy prompt</button>
+<pre class="prompt" data-p="save_idea">Save this reel idea in my ideas file: [3 mistakes in my first reels]. Add a line to CHANGELOG.md.</pre><button type="button" class="btn copy">Copy prompt</button>
+<pre class="prompt" data-p="brand_update">Update my brand guidelines. Also use this colour: [#F4B400, a warm yellow, for headings]. Add a line to CHANGELOG.md.</pre><button type="button" class="btn copy">Copy prompt</button>
+<p>If your way only reads, ask for the draft instead, like "Write a new intro for my script", and bring it into your folder by hand (the PDF shows how).</p>
+<div class="tipbox"><b>Speak instead of typing.</b> Use the mic key on your phone's keyboard, or a voice app like Wispr Flow (Naman uses it in the video).</div>
+<div class="tipbox"><b>New task, fresh chat.</b> A long chat mixes old tasks with the new one, and the AI may change the wrong thing.</div>
+<h2>See it, and share it</h2>
+<p>In the video, Naman opens the poster Claude made in the Code tab and shares it from the phone.</p>
+<figure><img src="shot-m7-share-open.png" alt="The poster open on Naman's phone, with the share button at the top right" style="max-width:260px;width:100%"><figcaption>1. Tap the result to open it. The share button is at the top right.</figcaption></figure>
+<figure><img src="shot-m7-share-sheet.png" alt="The phone's share sheet: AirDrop, Messages, Mail, Notes, then Copy and Save Image" style="max-width:260px;width:100%"><figcaption>2. Pick an app to send it, or Save Image to keep it. On Android the sheet looks different.</figcaption></figure>
+<p>In a normal Claude chat, tap "Download". In ChatGPT or Gemini, copy the text or download the picture.</p>
+<h2>A script written on a walk</h2>
+<p>In the video, Naman gets an idea on a walk and has a script draft ready before getting home. The same kind of walk, step by step (the words are an example), in Claude's Code tab:</p>
+<div class="bub"><b>You:</b> New idea: a reel script in a new style, a "what I'd tell my first-year self". Now write the script for it.</div>
+<div class="bub"><b>AI:</b> Added to ideas.md. First draft is ready. Have a look.</div>
+<div class="bub"><b>You:</b> Make the hook shorter. Then start a pull request and let me merge.</div>
+<div class="bub"><b>AI:</b> Done. Pull request opened. Tap the link to merge.</div>
+<p>Tap the link, scroll, tap merge in the GitHub app. At home, on the laptop: "Pull the latest changes."</p>
+
+
+<a class="back" href="../../../">← All course files</a>
+<script>
+document.querySelectorAll('button.copy').forEach(function (b) {
+  var p = b.previousElementSibling;
+  function show(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy prompt'; }, 2500); }
+  function pick() { getSelection().selectAllChildren(p); show('Selected: press Ctrl+C (Cmd+C on a Mac)'); }
+  b.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.textContent).then(function () { show('Copied'); }, pick);
+    else pick();
+  });
+});
+</script>
+</main>
+<footer class="site-foot"><div class="wrap narrow">From the course <em>Use AI and Agents to Manage Your Content</em> on WebVeda · by Naman Hajela</div></footer>
+</body></html>
