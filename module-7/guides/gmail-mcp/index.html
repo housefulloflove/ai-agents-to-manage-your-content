@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect Gmail with Google's Gmail MCP server</title><link rel="stylesheet" href="../../../site.css">
+<style>
+main h2{margin-top:2.2rem} main h3{margin:1.6rem 0 .4rem}
+.prompt{background:#2a2a2a;color:#fff;border-radius:14px;padding:1rem 1.1rem;margin:.8rem 0 .4rem;font:.95rem/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+button.copy{cursor:pointer;margin-bottom:.6rem}
+.tipbox{background:#fff6d6;border-left:5px solid #f4b400;padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+.card{margin:1rem 0} .bub{background:#eef2fb;border-radius:10px;padding:.6rem .9rem;margin:.5rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #ddd;padding:.5rem .6rem;vertical-align:top;text-align:left}
+dl>div{border-top:1px solid #ddd;padding:.5rem 0} dt{font-weight:700} dd{margin:0}
+.src a{word-break:break-all;font-size:.9rem} main pre{white-space:pre-wrap;overflow-wrap:anywhere} .ftitle,.fo{font-weight:700} pre.file{background:#f6f6f6;border-radius:10px;padding:1rem;white-space:pre-wrap}
+</style></head><body>
+<header class="site-head"><div class="wrap narrow"><a href="../../../">Use AI and Agents to Manage Your Content</a></div></header>
+<main class="wrap narrow">
+<p class="eyebrow">Module 7, Lecture 2</p>
+<h1>Connect Gmail with Google's Gmail MCP server</h1>
+<p>Use this when your AI app has no Gmail connector, or it isn't on your plan. An MCP server is a small program that gives your AI app tools for one service, here Gmail. It is more technical, so take it one step at a time, or paste the walk-through prompt below into your AI app.</p>
+<p>In the video, Naman searches:</p><div class="eg gap4"><div><pre class="prompt" data-p="mcp_search">How do I connect my AI agent [your app] on [your plan] via Gmail MCP server?</pre><button type="button" class="btn copy">Copy prompt</button></div></div>
+
+  <div class="card gap6"><h3>Google makes its own Gmail MCP server</h3>
+    <p>Its address is <code>https://gmailmcp.googleapis.com/mcp/v1</code>. Google's page sets it up for Google Antigravity (the free app from Module 2) and Claude, and has a section called "Others" for other apps. It runs on Google Cloud, Google's site for developers. The page says nothing about cost.</p>
+    <p class="src"><a href="https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server">https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server</a></p></div>
+
+  <div class="card pc gap6"><h3>1. Google's quick setup, for your own Gmail</h3>
+    <ol>
+      <li>On Google's page, under "Quick setup for personal use", select <b>Set up personal mode</b>.</li>
+      <li>Under <b>Select Project</b>, choose a project or <b>Create a new project</b>. A project is Google Cloud's box for this setup.</li>
+      <li>Give the client (your AI app's sign-in to Gmail) a <b>Name</b>. If it asks for <b>Authorized redirect URIs</b>, add your AI app's callback address (ask your AI app). Keep "Use this client for an AI-powered agent" selected.</li>
+      <li>Agree to Google's user data policy and click <b>Continue</b>. Google turns on the Gmail API and its MCP service, and makes the client.</li>
+      <li>Copy the <b>Client ID</b> and <b>Client Secret</b>. Keep them private, like a password.</li>
+    </ol></div>
+
+  <div class="card pc gap6"><h3>2. Let your AI app walk you through it</h3>
+    <p class="then">Open your AI app in your content folder and paste:</p>
+    <pre class="prompt" data-p="mcp_walk">Walk me through connecting Gmail to you with Google's own Gmail MCP server, one step at a time. Here is Google's guide: [paste the link to Google's page].
+
+Tell me what to click, and wait for me after each step.</pre><button type="button" class="btn copy">Copy prompt</button></div>
+
+  
+
+  
+  <h2>Add the server to your AI app</h2>
+  <p class="lead">For Google Antigravity, follow the Antigravity section of Google's page. For Codex, use the steps below. For any other app, use the "Others" section: server name <code>gmail</code>, the address above, <b>Streamable HTTP</b>, and sign-in with the client you made.</p>
+
+  <div class="card pc gap6"><h3>3. Add a server in Codex</h3>
+    <ol>
+      <li>In the ChatGPT desktop app, open <b>Settings</b>, then <b>MCP servers</b>, then <b>Add server</b>.</li>
+      <li>Give it a name. For a server at a web address, like Google's, choose <b>Streamable HTTP</b> and paste <code>https://gmailmcp.googleapis.com/mcp/v1</code>. Save, then select <b>Restart</b>.</li>
+      <li>When it asks you to sign in, select <b>Authenticate</b> and sign in to Google.</li>
+    </ol>
+    <p class="gap4">In the Codex CLI, the command is <code>codex mcp add</code>, and <code>codex mcp login</code> signs you in. Google's page doesn't name Codex, so try it once. If sign-in fails, ask your AI app to walk you through Google's page. OpenAI's guide:</p>
+    <p class="src"><a href="https://learn.chatgpt.com/docs/extend/mcp">https://learn.chatgpt.com/docs/extend/mcp</a></p></div>
+
+  <div class="card gap6"><h3>Before you add any MCP server</h3>
+    <ul class="reads">
+      <li><b>Check who made it.</b> Google's server comes from Google's own developer pages. Many Gmail servers on GitHub are made by other people. A server you add can read your email.</li>
+      <li><b>It can do more than read.</b> Google's server can send email and move mail to Trash, so add the two rules from the PDF (Check the connection, then add two rules) first.</li>
+      <li>Google warns that an email can carry hidden instructions for the AI. Its advice: "Only use trusted tools." and "Review all actions."</li>
+    </ul></div>
+
+  
+
+<a class="back" href="../../../">← All course files</a>
+<script>
+document.querySelectorAll('button.copy').forEach(function (b) {
+  var p = b.previousElementSibling;
+  function show(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy prompt'; }, 2500); }
+  function pick() { getSelection().selectAllChildren(p); show('Selected: press Ctrl+C (Cmd+C on a Mac)'); }
+  b.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.textContent).then(function () { show('Copied'); }, pick);
+    else pick();
+  });
+});
+</script>
+</main>
+<footer class="site-foot"><div class="wrap narrow">From the course <em>Use AI and Agents to Manage Your Content</em> on WebVeda · by Naman Hajela</div></footer>
+</body></html>

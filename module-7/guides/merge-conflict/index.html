@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>If GitHub can't merge your pull request</title><link rel="stylesheet" href="../../../site.css">
+<style>
+main h2{margin-top:2.2rem} main h3{margin:1.6rem 0 .4rem}
+.prompt{background:#2a2a2a;color:#fff;border-radius:14px;padding:1rem 1.1rem;margin:.8rem 0 .4rem;font:.95rem/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+button.copy{cursor:pointer;margin-bottom:.6rem}
+.tipbox{background:#fff6d6;border-left:5px solid #f4b400;padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+.card{margin:1rem 0} .bub{background:#eef2fb;border-radius:10px;padding:.6rem .9rem;margin:.5rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #ddd;padding:.5rem .6rem;vertical-align:top;text-align:left}
+dl>div{border-top:1px solid #ddd;padding:.5rem 0} dt{font-weight:700} dd{margin:0}
+.src a{word-break:break-all;font-size:.9rem} main pre{white-space:pre-wrap;overflow-wrap:anywhere} .ftitle,.fo{font-weight:700} pre.file{background:#f6f6f6;border-radius:10px;padding:1rem;white-space:pre-wrap}
+</style></head><body>
+<header class="site-head"><div class="wrap narrow"><a href="../../../">Use AI and Agents to Manage Your Content</a></div></header>
+<main class="wrap narrow">
+<p class="eyebrow">Module 7, Lecture 3</p>
+<h1>If GitHub can't merge your pull request</h1>
+<p>You asked for a pull request from your phone, but there is no merge button, or GitHub says there's a conflict.</p>
+<div class="card gap6"><h3>No merge button?</h3>
+    <ul class="reads">
+      <li><b>It says there's a conflict, or it can't merge:</b> GitHub turns the button off until the conflict is fixed. See below.</li>
+      <li><b>It's a draft</b> (marked as not finished): "You can't merge a draft pull request." Ask your AI to mark it ready.</li>
+    </ul></div>
+
+  
+
+  
+  <h2>If GitHub says there's a merge conflict</h2>
+  <p class="lead">GitHub explains: "Merge conflicts often happen when people make different changes to the same line of the same file". For you, it usually means you changed the same lines on your phone and on your laptop before you pulled.</p>
+
+  <div class="card pc gap6"><h3>1. On your laptop, tell your AI</h3>
+    <pre class="prompt" data-p="conflict">I am not able to merge one of my PRs. Tell me which PRs I have and help me merge them.</pre><button type="button" class="btn copy">Copy prompt</button>
+    <p class="then">It checks your pull requests and tells you which one is stuck. Then point to it:</p>
+    <div class="bub gap4"><small>You</small>Yes, this is the one I can&#x27;t merge.</div>
+    <p class="then gap4">It fixes the clash, merges the changes and updates your folder. Read what it changed before you carry on.</p></div>
+  <div class="card pc gap6"><h3>2. If your AI can't see your pull requests</h3>
+    <p class="then">Copy the pull request's link from the GitHub app, and on your laptop type:</p>
+    <pre class="prompt" data-p="conflict_git">I can't merge this pull request: [paste the link from the GitHub app]. Bring its branch into this folder with git, fix the conflict, and push it to GitHub. Then tell me what you changed.</pre><button type="button" class="btn copy">Copy prompt</button>
+    <p class="then">This uses git, from Module 5, so you don't need to install anything new. If your AI can't push, click <b>Push origin</b> in GitHub Desktop.</p></div>
+
+  <div class="card gap6"><h3>How to avoid it</h3>
+    <ul class="reads">
+      <li>Before you start work on your laptop, pull the latest changes.</li>
+      <li>Merge the pull requests you start on your phone soon. Don't leave them for days.</li>
+    </ul></div>
+
+  
+<h2>Merge or pull by hand</h2><p>On the GitHub website the buttons are <b>Merge pull request</b>, then <b>Confirm merge</b>. In GitHub Desktop, to bring the change onto your laptop: <b>Fetch origin</b> (check GitHub for changes), then <b>Pull origin</b>.</p><p class="src"><a href="https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request">https://docs.github.com/en/pull-requests/how-tos/merge-and-close-pull-requests/merging-a-pull-request</a></p><p class="src"><a href="https://docs.github.com/en/desktop/working-with-your-remote-repository-on-github-or-github-enterprise/syncing-your-branch-in-github-desktop">https://docs.github.com/en/desktop/working-with-your-remote-repository-on-github-or-github-enterprise/syncing-your-branch-in-github-desktop</a></p>
+<a class="back" href="../../../">← All course files</a>
+<script>
+document.querySelectorAll('button.copy').forEach(function (b) {
+  var p = b.previousElementSibling;
+  function show(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy prompt'; }, 2500); }
+  function pick() { getSelection().selectAllChildren(p); show('Selected: press Ctrl+C (Cmd+C on a Mac)'); }
+  b.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.textContent).then(function () { show('Copied'); }, pick);
+    else pick();
+  });
+});
+</script>
+</main>
+<footer class="site-foot"><div class="wrap narrow">From the course <em>Use AI and Agents to Manage Your Content</em> on WebVeda · by Naman Hajela</div></footer>
+</body></html>

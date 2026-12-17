@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Two more brand-deal ideas: chase payments, pitch a brand</title><link rel="stylesheet" href="../../../site.css">
+<style>
+main h2{margin-top:2.2rem} main h3{margin:1.6rem 0 .4rem}
+.prompt{background:#2a2a2a;color:#fff;border-radius:14px;padding:1rem 1.1rem;margin:.8rem 0 .4rem;font:.95rem/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+button.copy{cursor:pointer;margin-bottom:.6rem}
+.tipbox{background:#fff6d6;border-left:5px solid #f4b400;padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+.card{margin:1rem 0} .bub{background:#eef2fb;border-radius:10px;padding:.6rem .9rem;margin:.5rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #ddd;padding:.5rem .6rem;vertical-align:top;text-align:left}
+dl>div{border-top:1px solid #ddd;padding:.5rem 0} dt{font-weight:700} dd{margin:0}
+.src a{word-break:break-all;font-size:.9rem} main pre{white-space:pre-wrap;overflow-wrap:anywhere} .ftitle,.fo{font-weight:700} pre.file{background:#f6f6f6;border-radius:10px;padding:1rem;white-space:pre-wrap}
+</style></head><body>
+<header class="site-head"><div class="wrap narrow"><a href="../../../">Use AI and Agents to Manage Your Content</a></div></header>
+<main class="wrap narrow">
+<p class="eyebrow">Module 7, Lecture 2</p>
+<h1>Two more brand-deal ideas: chase payments, pitch a brand</h1>
+<p>Two more things your brand-deal system can do. These are examples, not from the video. Like every email in this lecture, your AI drafts them and you send them.</p><div class="card gap6"><h3>What Riddhi's AI made from 3 months of her email</h3>
+    <ul class="reads">
+      <li>5 brands, 2 agencies and 5 contacts, one file each.</li>
+      <li>8 deals, each linked to its brand, agency and contacts, with its stage from the latest email.</li>
+      <li>6 email templates, written from emails she kept sending: a quote, her rate card, a follow-up, an invoice, a payment reminder and a polite no.</li>
+      <li>A table of all deals in the folder's README (a file that explains the folder), and a line in index.md.</li>
+    </ul>
+    <p class="gap4">It named the campaigns folder "deals". Use the names that make sense to you. You can <a href="../../examples/brand-deals/">download all of it</a>.</p></div>
+
+  
+
+<div class="card pc gap6"><h2>Two more ideas to try</h2>
+    <p class="then">Chase payments:</p>
+    <pre class="prompt" data-p="payment_reminder">Add a status "waiting for payment" for deals where the content is out but the money hasn't come, like [the November reel for Kitchora]. Mark those deals, and draft a payment reminder to the contact for each now, as a draft in Gmail.
+
+Then add this to my email swipe recipe: every 2-3 days, draft a reminder until it's paid.</pre><button type="button" class="btn copy">Copy prompt</button>
+    <p class="then">Pitch a brand you liked working with, in your own voice:</p>
+    <pre class="prompt" data-p="pitch_draft">Draft a pitch to [Rahul] for [3 reels in January on winter millet tiffin recipes]. Use my rate card and his contact file. Write it like my other emails. Save it as a draft in Gmail.</pre><button type="button" class="btn copy">Copy prompt</button></div>
+
+  
+
+<a class="back" href="../../../">← All course files</a>
+<script>
+document.querySelectorAll('button.copy').forEach(function (b) {
+  var p = b.previousElementSibling;
+  function show(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy prompt'; }, 2500); }
+  function pick() { getSelection().selectAllChildren(p); show('Selected: press Ctrl+C (Cmd+C on a Mac)'); }
+  b.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.textContent).then(function () { show('Copied'); }, pick);
+    else pick();
+  });
+});
+</script>
+</main>
+<footer class="site-foot"><div class="wrap narrow">From the course <em>Use AI and Agents to Manage Your Content</em> on WebVeda · by Naman Hajela</div></footer>
+</body></html>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Connect Gmail to your AI app, step by step</title><link rel="stylesheet" href="../../../site.css">
+<style>
+main h2{margin-top:2.2rem} main h3{margin:1.6rem 0 .4rem}
+.prompt{background:#2a2a2a;color:#fff;border-radius:14px;padding:1rem 1.1rem;margin:.8rem 0 .4rem;font:.95rem/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+button.copy{cursor:pointer;margin-bottom:.6rem}
+.tipbox{background:#fff6d6;border-left:5px solid #f4b400;padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+.card{margin:1rem 0} .bub{background:#eef2fb;border-radius:10px;padding:.6rem .9rem;margin:.5rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #ddd;padding:.5rem .6rem;vertical-align:top;text-align:left}
+dl>div{border-top:1px solid #ddd;padding:.5rem 0} dt{font-weight:700} dd{margin:0}
+.src a{word-break:break-all;font-size:.9rem} main pre{white-space:pre-wrap;overflow-wrap:anywhere} .ftitle,.fo{font-weight:700} pre.file{background:#f6f6f6;border-radius:10px;padding:1rem;white-space:pre-wrap}
+</style></head><body>
+<header class="site-head"><div class="wrap narrow"><a href="../../../">Use AI and Agents to Manage Your Content</a></div></header>
+<main class="wrap narrow">
+<p class="eyebrow">Module 7, Lecture 2</p>
+<h1>Connect Gmail to your AI app, step by step</h1>
+<p>Each app connects Gmail in its own way, and the steps keep changing. This is what each app's help page said on 17 December 2026. If your app looks different, search Google for: <b>How do I connect Gmail to [your app] on [your plan]?</b></p>
+
+
+  <div class="card pc gap6"><h3>1. Claude: the Gmail connector, on every plan</h3>
+    <ol>
+      <li>Go to <b>claude.ai/customize/connectors</b>, find Gmail and select <b>Connect</b> (or <b>Add</b>), then sign in to Google.</li>
+      <li>In a chat, select <b>+</b>, find Gmail under <b>Connectors</b> (or <b>Plugins</b>), and turn it on.</li>
+    </ol>
+    <p class="gap4">Claude's page: "The connector is available on every Claude plan: Free, Pro, Max, Ultra, Team, and Enterprise." Claude can search, read, draft and label. It can also send, move mail to Trash and mark it as spam. Its help page: "By default, outside Auto mode, Claude asks for your approval before each of these actions." In <b>Auto</b> it can send without asking, so set <b>Permission mode</b> to <b>Manual</b> before you start. On the free plan you use it in Claude's chat; Claude Code, which works in your content folder, needs a paid plan (Module 2).</p></div>
+
+  <div class="card pc gap6"><h3>2. ChatGPT and Codex: the Gmail plugin</h3>
+    <ol>
+      <li>Open the ChatGPT desktop app or chatgpt.com. Open the <b>Plugins</b> tab.</li>
+      <li>Find <b>Gmail</b> and open its details. Select the plus button to install it. When it asks, connect your Google account.</li>
+      <li>Start a new chat and ask ChatGPT or Codex to use it.</li>
+    </ol>
+    <p class="gap4">Codex works in your content folder, and the Free plan includes it. For Codex, install plugins from the ChatGPT desktop app or the Codex CLI (Codex in a terminal window: type <code>/plugins</code>). OpenAI's help pages don't list Gmail by plan. A September 2026 release note says connecting accounts to plugins is "Available on all ChatGPT plans". It doesn't say what Gmail can do on Free or Go, so look for Gmail in your Plugins tab. If it isn't there, use a Gmail MCP server: <a href="../gmail-mcp/">set it up with Google's guide</a>.</p></div>
+
+  
+
+  
+  <h2>Gemini</h2>
+  <div class="card pc gap6"><h3>3. Gemini: reads your email, no plan named</h3>
+    <ol>
+      <li>Sign in to the Gemini app with your Gmail account. Turn on your Gemini history.</li>
+      <li>Ask about your email. If Gmail isn't connected, Gemini offers to connect it: follow the steps on screen.</li>
+    </ol>
+    <p class="gap4">Google's page says Gemini can "Summarize, get quick answers, and find information" from Gmail, and names no plan. It doesn't say Gemini can draft, label or archive. The Gemini app is a chat: it doesn't work in your content folder, so you can ask it for a digest, but the recipes and rules in this lecture need Claude, Codex, or <a href="../gmail-mcp/">a Gmail MCP server</a>. If it won't connect, turn on "Smart features in other Google products" in your Gmail settings.</p></div>
+
+
+  <div class="card gap6"><h3>Which way fits you</h3>
+    <ul class="reads">
+      <li><b>You want the recipes in your content folder, on a free plan:</b> Codex, if Gmail is in your Plugins tab (above). If not, Google Antigravity with Google's Gmail server (<a href="../gmail-mcp/">set it up</a>).</li>
+      <li><b>You pay for Claude:</b> Claude Code works in your folder. Ask it in a fresh chat if it can see Gmail (the check is in the PDF).</li>
+      <li><b>You only want to ask about your mail in a chat:</b> Claude's chat (any plan) can also draft and label; the Gemini app reads and summarises.</li>
+    </ul></div>
+
+  
+
+  <h2>The official pages</h2>
+  <ul class="reads">
+    <li>Claude's Gmail connector: <a href="https://claude.com/docs/connectors/google/gmail">https://claude.com/docs/connectors/google/gmail</a></li>
+    <li>Claude and Google Workspace: <a href="https://support.claude.com/en/articles/10166901-use-google-workspace-connectors">https://support.claude.com/en/articles/10166901-use-google-workspace-connectors</a></li>
+    <li>Plugins in ChatGPT and Codex: <a href="https://learn.chatgpt.com/docs/plugins">https://learn.chatgpt.com/docs/plugins</a></li>
+    <li>Gemini and your Google apps: <a href="https://support.google.com/gemini/answer/15229592">https://support.google.com/gemini/answer/15229592</a></li>
+  </ul>
+
+<a class="back" href="../../../">← All course files</a>
+<script>
+document.querySelectorAll('button.copy').forEach(function (b) {
+  var p = b.previousElementSibling;
+  function show(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy prompt'; }, 2500); }
+  function pick() { getSelection().selectAllChildren(p); show('Selected: press Ctrl+C (Cmd+C on a Mac)'); }
+  b.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.textContent).then(function () { show('Copied'); }, pick);
+    else pick();
+  });
+});
+</script>
+</main>
+<footer class="site-foot"><div class="wrap narrow">From the course <em>Use AI and Agents to Manage Your Content</em> on WebVeda · by Naman Hajela</div></footer>
+</body></html>

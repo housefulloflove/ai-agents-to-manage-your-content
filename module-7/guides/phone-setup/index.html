@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Use your folder from your phone: setup for each app</title><link rel="stylesheet" href="../../../site.css">
+<style>
+main h2{margin-top:2.2rem} main h3{margin:1.6rem 0 .4rem}
+.prompt{background:#2a2a2a;color:#fff;border-radius:14px;padding:1rem 1.1rem;margin:.8rem 0 .4rem;font:.95rem/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+button.copy{cursor:pointer;margin-bottom:.6rem}
+.tipbox{background:#fff6d6;border-left:5px solid #f4b400;padding:.8rem 1rem;border-radius:0 8px 8px 0;margin:1rem 0}
+.card{margin:1rem 0} .bub{background:#eef2fb;border-radius:10px;padding:.6rem .9rem;margin:.5rem 0}
+table{border-collapse:collapse;width:100%;margin:1rem 0} td,th{border:1px solid #ddd;padding:.5rem .6rem;vertical-align:top;text-align:left}
+dl>div{border-top:1px solid #ddd;padding:.5rem 0} dt{font-weight:700} dd{margin:0}
+.src a{word-break:break-all;font-size:.9rem} main pre{white-space:pre-wrap;overflow-wrap:anywhere} .ftitle,.fo{font-weight:700} pre.file{background:#f6f6f6;border-radius:10px;padding:1rem;white-space:pre-wrap}
+</style></head><body>
+<header class="site-head"><div class="wrap narrow"><a href="../../../">Use AI and Agents to Manage Your Content</a></div></header>
+<main class="wrap narrow">
+<p class="eyebrow">Module 7, Lecture 3</p>
+<h1>Use your folder from your phone: setup for each app</h1>
+<p>Each app does this differently, and the steps keep changing. This is what each app's help page said on 16 and 17 December 2026, with links to those pages. If your app looks different, search Google for: <b>How do I work on a GitHub repo from the cloud on my phone in [your app]?</b></p>
+
+  
+  <h2>Claude, route 1: the Code tab</h2>
+  <p class="lead">Claude Code in the cloud runs on Anthropic's computers, so your laptop can be off. In the video: "This isn't connected to my computer. Claude is doing this directly on the internet." You need <b>Claude Pro or a higher plan</b>, and your folder on GitHub (Module 5).</p>
+
+  <div class="card pc gap6"><h3>1. Connect GitHub (once)</h3>
+    <ol>
+      <li>Go to <b>claude.ai/code</b> and sign in with your Claude account.</li>
+      <li>It asks you to connect GitHub. Approve the request on GitHub; GitHub sends you back.</li>
+      <li>Your content folder is a private repo, so install the <b>Claude GitHub App</b> and give it access to that repo. The install page:</li>
+    </ol>
+    <p class="src"><a href="https://github.com/apps/claude/installations/new">https://github.com/apps/claude/installations/new</a></p>
+    <p class="gap4">You get a cloud environment called <b>Default</b> (the settings the cloud computer uses). The help page says: "For a first project, the Default environment works as is."</p></div>
+
+  <div class="card pc gap6"><h3>2. Start a task from your phone</h3>
+    <ol>
+      <li>Open the Claude app and tap <b>Code</b> in the app's navigation.</li>
+      <li>Pick your content folder's repo. In the box that says <b>Start a coding session</b>, type your task, or tap the mic and speak it.</li>
+    </ol>
+    
+    <p class="gap4">Claude works on its own branch (in the PDF). A task you start on the phone "is waiting when you're back at your desk".</p></div>
+
+  <div class="card gap6"><h3>If it doesn't work</h3>
+    <ul class="reads">
+      <li><b>No Code tab:</b> your plan may not include it. The plans that have it start at Pro.</li>
+      <li><b>Your repo isn't in the list:</b> give the Claude GitHub App access to it, on the install page above.</li>
+      <li><b>No pull request link:</b> claude.ai/code has a <b>Create PR</b> button, or open the GitHub app (in the PDF).</li>
+    </ul></div>
+
+  
+
+  
+  <h2>Claude on the free plan: routes 3 and 4</h2>
+  <p class="lead">Connectors let a normal Claude chat reach GitHub or Google Drive. Both are on every plan, Free included. Connect them once on claude.ai in a browser. Then log in to the Claude phone app again, and they are there too.</p>
+
+  <div class="card pc gap6"><h3>3. GitHub: read your folder</h3>
+    <ol>
+      <li>Go to <b>claude.ai/customize/connectors</b>, pick GitHub, and select <b>Connect</b> or <b>Add</b>. Give the Claude GitHub App access to your repo (route 1, above).</li>
+      <li>In a chat, select <b>+</b>, then <b>Add from GitHub</b>. Pick your repo, then <b>Add repository</b>.</li>
+    </ol>
+    <p class="gap4">It reads "file names and contents only", so it can't change your folder. Not in your phone app? Try claude.ai in your phone's browser.</p></div>
+
+  <div class="card pc gap6"><h3>4. Google Drive: read your backup copy</h3>
+    <ol>
+      <li>Go to <b>claude.ai/customize/connectors</b>, find <b>Google Drive</b>, and select <b>Connect</b> (or <b>Connect to Claude</b>, or <b>Add</b>). Sign in to Google.</li>
+      <li>In a chat, select <b>+</b> at the lower left of the message box, and turn Google Drive on under <b>Connectors</b> (or <b>Plugins</b>).</li>
+    </ol>
+    <p class="gap4">Claude can search your Drive and read your files. Saving into Drive comes to paid plans first, so on the free plan, file the result by hand (in the PDF). Test once that Claude opens one of your .md files. If it can't, save that file as a Google Doc in Drive.</p></div>
+
+  
+
+  
+  <h2>ChatGPT, route 2: Codex in the cloud</h2>
+  <p class="lead">You need <b>ChatGPT Plus or a higher plan</b>, and your folder on GitHub. OpenAI says Codex in the cloud is for "eligible" accounts, "subject to rollout". You set it up once on a computer: OpenAI says to "Create new environments on the web or in the desktop app". An environment is the settings its cloud computer uses.</p>
+
+  <div class="card pc gap6"><h3>1. Set up once, on the ChatGPT website or desktop app</h3>
+    <ol>
+      <li>Sign in to ChatGPT and start a new task. Choose <b>Work in</b>, then <b>Cloud</b>.</li>
+      <li>Open <b>Select environment</b>, then select <b>Create environment</b>.</li>
+      <li>Pick your content folder's repo. Connect GitHub if it asks.</li>
+      <li>Select <b>Get started</b>. Codex looks at your repo and sets things up. Check what it made, then select <b>Publish</b>.</li>
+      <li>When <b>Environment published</b> appears, you're set.</li>
+    </ol></div>
+
+  <div class="card pc gap6"><h3>2. Start a task from your phone</h3>
+    <ol>
+      <li>Open the ChatGPT app. OpenAI's page: "On mobile, open Codex."</li>
+      <li>Choose Cloud and your environment.</li>
+      <li>Type the task, like you would on your laptop.</li>
+      <li>When it's done, ask for a pull request (in the PDF).</li>
+    </ol>
+    <p class="gap4">Using Android? Before you pay, search Google with the question at the top of this page.</p></div>
+
+  <div class="card gap6"><h3>If it doesn't work</h3>
+    <ul class="reads">
+      <li><b>No Cloud in Codex:</b> check your plan. Free and Go don't have it.</li>
+      <li><b>Your repo isn't there:</b> make an environment with that repo, on the website (step 1).</li>
+    </ul></div>
+
+  
+
+  
+  <h2>ChatGPT, routes 3 and 4: apps for GitHub and Drive</h2>
+  <p class="lead">ChatGPT calls its connectors <b>apps</b> or <b>plugins</b>. Whether your plan has them depends on the plan and your country: check its plans page before you pay.</p>
+
+  <div class="card pc gap6"><h3>1. Connect an app, in the ChatGPT app or website</h3>
+    <ol>
+      <li>Open <b>Settings</b>, then <b>Plugins</b>.</li>
+      <li>Pick <b>GitHub</b> or <b>Google Drive</b>. Select <b>Install plugin</b> if you see it, then follow the steps to connect and sign in.</li>
+      <li>Check the permissions it asks for, and finish.</li>
+      <li>In a chat, ask for your file by name. ChatGPT reads it from GitHub or Drive.</li>
+    </ol>
+    <p class="gap4">On an old phone app, look for <b>Apps</b> instead of <b>Plugins</b>.</p></div>
+
+  <div class="card gap6"><h3>What each one can do</h3>
+    <ul class="reads">
+      <li><b>GitHub:</b> it "only lets you read from your repositories". Good for a caption or a poster in your style.</li>
+      <li><b>Google Drive:</b> it can read files, and it can create or update files if you allow it. "ChatGPT may ask you to confirm an action before carrying it out."</li>
+    </ul></div>
+
+  <div class="card gap6"><h3>If it doesn't work</h3>
+    <ul class="reads">
+      <li><b>No GitHub or Google Drive in the list:</b> your plan or country may not have it yet.</li>
+      <li><b>Still stuck:</b> search Google with the question at the top of this page.</li>
+    </ul></div>
+
+  
+
+  
+  <h2>Gemini: read your Google Drive from your phone</h2>
+  <p class="lead">Gemini can read your Drive in the phone app, with your Google account. Gemini reads; it doesn't save into your folder. To bring a result home, file it by hand (in the PDF).</p>
+
+  <div class="card pc gap6"><h3>1. Read your Drive (route 4)</h3>
+    <ol>
+      <li>Sign in to the Gemini app with the Google account that has your Drive backup folder.</li>
+      <li>In a chat, type <b>@</b> and pick Google Drive. Google's page: "enter @ and select the service". If it asks you to connect, follow the steps on screen.</li>
+      <li>Ask for what you need, and name the file in your Drive backup folder.</li>
+    </ol>
+    <p class="gap4">Google's page says Gemini reads documents, spreadsheets, presentations and PDFs in your Drive. Your folder's .md files may not open: test once. If they don't, save the file you need as a Google Doc in Drive.</p></div>
+
+  <div class="card gap6"><h3>What Gemini can't do from the phone</h3>
+    <ul class="reads">
+      <li><b>GitHub:</b> Gemini's GitHub app is on the web and the Windows app only, not the phone app. Its <b>Import code</b> works on a computer only.</li>
+      <li><b>Folders:</b> it can't "create folders or move content between folders".</li>
+    </ul></div>
+
+  <div class="card gap6"><h3>If it doesn't work</h3>
+    <ul class="reads">
+      <li><b>No Google Drive after @:</b> check that you're signed in with the right account, and that your Gemini history is on. Gemini can't connect to Drive while it's off.</li>
+      <li>Your connected apps are listed at <b>gemini.google.com/apps</b>.</li>
+    </ul></div>
+
+  
+<h2>If the Google Drive way doesn't work</h2><div class="card gap6">
+    <ul class="reads">
+      <li><b>The phone AI can't read your file:</b> some connectors don't read .md files (in the PDF). Try another app, or use GitHub.</li>
+      <li><b>The phone AI can't save to Drive:</b> file it by hand (in the PDF).</li>
+      <li><b>The laptop finds nothing:</b> check that Google Drive for desktop is running, and that the phone added its line to CHANGELOG.md or saved into Phone changes.</li>
+    </ul></div>
+
+
+  
+<h2>The official pages</h2><ul><li>Claude Code on your phone: <a href="https://code.claude.com/docs/en/mobile">https://code.claude.com/docs/en/mobile</a></li><li>Claude connectors: <a href="https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities">https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities</a></li><li>Claude's Google Drive connector: <a href="https://claude.com/docs/connectors/google/drive">https://claude.com/docs/connectors/google/drive</a></li><li>Claude Code: which plans have it: <a href="https://code.claude.com/docs/en/feature-availability">https://code.claude.com/docs/en/feature-availability</a></li><li>Codex: set up the cloud: <a href="https://learn.chatgpt.com/docs/environments/cloud-environments">https://learn.chatgpt.com/docs/environments/cloud-environments</a></li><li>Codex on your phone: <a href="https://learn.chatgpt.com/docs/mobile">https://learn.chatgpt.com/docs/mobile</a></li><li>ChatGPT apps (connectors): <a href="https://help.openai.com/en/articles/11487775-connectors-in-chatgpt">https://help.openai.com/en/articles/11487775-connectors-in-chatgpt</a></li><li>Gemini and your Google Drive: <a href="https://support.google.com/gemini/answer/15229592">https://support.google.com/gemini/answer/15229592</a></li></ul>
+<a class="back" href="../../../">← All course files</a>
+<script>
+document.querySelectorAll('button.copy').forEach(function (b) {
+  var p = b.previousElementSibling;
+  function show(t) { b.textContent = t; setTimeout(function () { b.textContent = 'Copy prompt'; }, 2500); }
+  function pick() { getSelection().selectAllChildren(p); show('Selected: press Ctrl+C (Cmd+C on a Mac)'); }
+  b.addEventListener('click', function () {
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(p.textContent).then(function () { show('Copied'); }, pick);
+    else pick();
+  });
+});
+</script>
+</main>
+<footer class="site-foot"><div class="wrap narrow">From the course <em>Use AI and Agents to Manage Your Content</em> on WebVeda · by Naman Hajela</div></footer>
+</body></html>
